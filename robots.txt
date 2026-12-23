@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Private developer vault (Phase 2) — never index
+Disallow: /vault/
+Disallow: /api/vault/
+
+Sitemap: https://mdjmiah.pages.dev/sitemap.xml
