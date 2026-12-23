@@ -1,0 +1,3 @@
+# Plan documents live in the repo for reference but must never be served publicly.
+/docs/*  /404.html  404
+/content/*  /404.html  404
