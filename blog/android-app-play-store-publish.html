@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android app Play Store-এ publish করার ধাপ — MdjMiah</title>
+<meta name="description" content="Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।">
+<link rel="canonical" href="https://mdjmiah.pages.dev/blog/android-app-play-store-publish.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MdjMiah">
+<meta property="og:title" content="Android app Play Store-এ publish করার ধাপ">
+<meta property="og:description" content="Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।">
+<meta property="og:url" content="https://mdjmiah.pages.dev/blog/android-app-play-store-publish.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="brand-mark">M</span> MdjMiah</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="./" class="active">Tutorials</a>
+      <a href="../apps/">Apps</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    <button class="menu-btn" type="button" aria-label="Open menu">☰</button>
+  </div>
+</header>
+<main>
+  <div class="wrap page-head">
+    <div class="meta" style="margin-bottom:12px"><span class="tag">Android</span><span>২৪ ডিসেম্বর ২০২৬</span><span>· MdjMiah</span></div>
+    <h1>Android app Play Store-এ publish করার ধাপ</h1>
+    <p class="sub">Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।</p>
+  </div>
+  <article class="wrap prose">
+    <p>নিজের Android app Play Store-এ তোলা কঠিন নয়, তবে ধাপগুলো ঠিক ক্রমে করা জরুরি। LibraVault app publish করার অভিজ্ঞতা থেকে পুরো পথটা সাজিয়ে দিলাম।</p>
+    <h2>ধাপ ১: Play Console account</h2>
+    <p>Developer account খুলতে একবারের registration fee ও identity verification লাগে। Account পুরনো হলে closed testing-এর শর্ত সাধারণত লাগে না, নতুন personal account-এ ১২ জন tester নিয়ে ১৪ দিনের closed test লাগতে পারে।</p>
+    <h2>ধাপ ২: Upload keystore</h2>
+    <p>Release build sign করার জন্য একটা upload keystore বানান (alias সাধারণত <code>upload</code>)। এই file আর তার password হারালে ভবিষ্যতে app update দেওয়া যাবে না — নিরাপদে backup রাখুন, কারো সঙ্গে share করবেন না।</p>
+    <h2>ধাপ ৩: Signed AAB build</h2>
+    <p>Play Store APK নয়, <strong>AAB (Android App Bundle)</strong> নেয়। GitHub Actions দিয়ে build করলে keystore ও password GitHub Secrets-এ রাখুন, code-এ কখনো নয়। Target API level Play-এর বর্তমান নিয়ম অনুযায়ী রাখুন।</p>
+    <h2>ধাপ ৪: Store listing ও privacy policy</h2>
+    <p>Title, short/full description, icon, feature graphic, screenshot সাজান। Ads বা user data থাকলে <strong>privacy policy-র public URL বাধ্যতামূলক</strong> — যেমন এই site-এ <a href="../apps/libravault/privacy.html">LibraVault-এর privacy policy</a> রাখা আছে।</p>
+    <h2>ধাপ ৫: Declarations ও submit</h2>
+    <p>Data safety form, content rating, target audience, ads declaration সৎভাবে পূরণ করুন। সব check করে তারপর review-তে submit করুন — approval-এর পরই app live হবে।</p>
+    <div class="notice">এই tutorial-টা কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা <a href="../apps/">আমার apps</a> ঘুরে আসুন।</div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../"><span class="brand-mark">M</span> MdjMiah</a>
+        <p style="margin-top:12px">Developer, content creator ও শিক্ষামূলক video নির্মাতা।</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./">Tutorials</a></li>
+          <li><a href="../apps/">Apps</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../apps/libravault/privacy.html">LibraVault Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> MdjMiah. সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>Made with care in West Bengal</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
