@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Flow দিয়ে Bengali talking video বানানো — MdjMiah</title>
+<meta name="description" content="Flow-তে dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video তৈরির সম্পূর্ণ পদ্ধতি — আলাদা voiceover লাগবে না।">
+<link rel="canonical" href="https://mdjmiah.pages.dev/blog/google-flow-bengali-talking-video.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MdjMiah">
+<meta property="og:title" content="Google Flow দিয়ে Bengali talking video বানানো">
+<meta property="og:description" content="Flow-তে dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video তৈরির সম্পূর্ণ পদ্ধতি — আলাদা voiceover লাগবে না।">
+<meta property="og:url" content="https://mdjmiah.pages.dev/blog/google-flow-bengali-talking-video.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="brand-mark">M</span> MdjMiah</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="./" class="active">Tutorials</a>
+      <a href="../apps/">Apps</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    <button class="menu-btn" type="button" aria-label="Open menu">☰</button>
+  </div>
+</header>
+<main>
+  <div class="wrap page-head">
+    <div class="meta" style="margin-bottom:12px"><span class="tag">AI Video</span><span>২৪ ডিসেম্বর ২০২৬</span><span>· MdjMiah</span></div>
+    <h1>Google Flow দিয়ে Bengali talking video বানানো</h1>
+    <p class="sub">Flow-তে dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video তৈরির সম্পূর্ণ পদ্ধতি — আলাদা voiceover লাগবে না।</p>
+  </div>
+  <article class="wrap prose">
+    <p>Google Flow (Veo) দিয়ে এখন Bengali dialogue-সহ talking video সরাসরি তৈরি করা যায় — চরিত্র নিজেই কথা বলবে, lip-sync মিলবে, আলাদা করে voiceover record বা dub করার দরকার নেই।</p>
+    <h2>ধাপ ১: Script তৈরি</h2>
+    <p>প্রথমে ছোট, পরিষ্কার script লিখুন। একটা clip-এ ১৫ সেকেন্ড পর্যন্ত হয়, তাই ৩০ সেকেন্ডের video মানে ২টা clip। প্রতি clip-এ ৩–৪টা ছোট বাক্য রাখুন, hook প্রথম বাক্যেই দিন।</p>
+    <h2>ধাপ ২: Character ও scene ঠিক করা</h2>
+    <p>একই চরিত্র সব clip-এ রাখতে চাইলে প্রতিটা clip একই reference ছবি থেকে fresh generate করুন। পোশাক, জায়গা, আলো — prompt-এ পরিষ্কার করে লিখুন যাতে clip-গুলোর মধ্যে continuity থাকে।</p>
+    <h2>ধাপ ৩: Dialogue prompt</h2>
+    <p>Prompt-এ চরিত্রের বর্ণনার পর dialogue হুবহু উদ্ধৃতি দিয়ে লিখুন। Voice নিয়ে লম্বা নির্দেশনা দিলে ফল খারাপ হতে পারে — সহজ রাখুন, Flow নিজেই স্বাভাবিক কণ্ঠ দেয়।</p>
+    <h2>ধাপ ৪: Generate ও যাচাই</h2>
+    <p>একবারে একটা clip generate করে আগে দেখে নিন — মুখ, উচ্চারণ, লেখা ঠিক আছে কিনা। ঠিক থাকলে পরের clip। Flow-র video মাত্র কয়েকদিন থাকে, তাই তৈরি হলেই download করে রাখুন।</p>
+    <h2>ধাপ ৫: Edit</h2>
+    <p>Clip-গুলো জোড়া দিন, প্রয়োজনে watermark অংশটুকু হালকা zoom-crop করে বাদ দিন, background music আলাদা করে edit-এ যোগ করুন — generation-এর সময় নয়।</p>
+    <div class="notice">এই tutorial-টা কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা <a href="../apps/">আমার apps</a> ঘুরে আসুন।</div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../"><span class="brand-mark">M</span> MdjMiah</a>
+        <p style="margin-top:12px">Developer, content creator ও শিক্ষামূলক video নির্মাতা।</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./">Tutorials</a></li>
+          <li><a href="../apps/">Apps</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../apps/libravault/privacy.html">LibraVault Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> MdjMiah. সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>Made with care in West Bengal</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
