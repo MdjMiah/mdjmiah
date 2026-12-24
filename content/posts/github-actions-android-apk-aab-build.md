@@ -27,7 +27,7 @@ featured: false
 
 Workflow-টা এমনভাবে বানান যাতে হাতে চালানো যায় (workflow_dispatch) আর চালানোর সময় বেছে নেওয়া যায় — শুধু debug APK, নাকি release AAB ও APK দুটোই। ভেতরে থাকবে: JDK 17 setup, Gradle build, আর তৈরি file artifact হিসেবে upload।
 
-Debug build-এর সুবিধা হলো, এতে কোনো keystore লাগে না — GitHub নিজে থেকে debug key বানিয়ে নেয়। তাই প্রথমে debug APK বানিয়ে ফোনে চালিয়ে দেখুন app ঠিকমতো খুলছে কিনা।
+Debug build-এর সুবিধা হলো, এতে কোনো keystore লাগে না — build system নিজে থেকে debug key বানিয়ে নেয়। তাই প্রথমে debug APK বানিয়ে ফোনে চালিয়ে দেখুন app ঠিকমতো খুলছে কিনা।
 
 ## ধাপ ২: Debug APK বানিয়ে test করুন
 
@@ -41,7 +41,7 @@ Play Store-এর জন্য app-এ আপনার নিজের সই (s
 keytool -genkeypair -v -keystore my-upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Alias রাখুন `upload`। Keystore file আর password **নিজের কাছে backup রাখুন** — হারালে ভবিষ্যতে app update দেওয়া যাবে না, Play Store নতুন key সহজে নেয় না।
+Alias রাখুন `upload`। Keystore file আর password **নিজের কাছে backup রাখুন** — হারালে ভবিষ্যতে app update দেওয়া কঠিন হবে — Play App Signing থাকলে upload key reset-এর আবেদন করতে হতে পারে, আর সেটা সময়সাপেক্ষ।
 
 ## ধাপ ৪: GitHub Secrets-এ তিনটা জিনিস বসান
 
