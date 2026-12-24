@@ -23,7 +23,7 @@ If the app offers an optional account (for example to sync progress across devic
 
 ## 3. Advertising (Google AdMob)
 
-The app shows ads served by Google AdMob. AdMob may collect and process your device's advertising ID, IP address, device information and ad interaction data to serve and measure ads, including personalized ads where you have consented. You can reset or limit your advertising ID in your device settings. See Google's privacy policy: https://policies.google.com/privacy and how Google uses data from apps: https://policies.google.com/technologies/partner-sites
+The app may show ads served by Google AdMob. AdMob may collect and process your device's advertising ID, IP address, device information and ad interaction data to serve and measure ads, including personalized ads where you have consented. You can reset or limit your advertising ID in your device settings. See Google's privacy policy: https://policies.google.com/privacy and how Google uses data from apps: https://policies.google.com/technologies/partner-sites
 
 ## 4. What we do not collect
 
