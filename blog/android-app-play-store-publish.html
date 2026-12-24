@@ -28,7 +28,7 @@
       <a href="../contact.html">Contact</a>
     </nav>
     <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
-    <button class="menu-btn" type="button" aria-label="Open menu">☰</button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
 </header>
 <main>
@@ -38,15 +38,15 @@
     <p class="sub">Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।</p>
   </div>
   <article class="wrap prose">
-    <p>নিজের Android app Play Store-এ তোলা কঠিন নয়, তবে ধাপগুলো ঠিক ক্রমে করা জরুরি। LibraVault app publish করার অভিজ্ঞতা থেকে পুরো পথটা সাজিয়ে দিলাম।</p>
+    <p>নিজের Android app Play Store-এ তোলা কঠিন নয়, তবে ধাপগুলো ঠিক ক্রমে করা জরুরি। LibraVault app-এর Play Store প্রস্তুতির অভিজ্ঞতা থেকে পুরো পথটা সাজিয়ে দিলাম (app-টি এখনো review-তে পাঠানো হয়নি)।</p>
     <h2>ধাপ ১: Play Console account</h2>
-    <p>Developer account খুলতে একবারের registration fee ও identity verification লাগে। Account পুরনো হলে closed testing-এর শর্ত সাধারণত লাগে না, নতুন personal account-এ ১২ জন tester নিয়ে ১৪ দিনের closed test লাগতে পারে।</p>
+    <p>Developer account খুলতে একবারের registration fee ও identity verification লাগে। Account পুরনো হলে closed testing-এর শর্ত সাধারণত লাগে না, নতুন personal account-এ ১২ জন tester নিয়ে ১৪ দিনের closed test লাগতে পারে — নিজের account-এর ক্ষেত্রে শর্তটা Play Console-এই যাচাই করে নিন, নিয়ম বদলাতে পারে।</p>
     <h2>ধাপ ২: Upload keystore</h2>
-    <p>Release build sign করার জন্য একটা upload keystore বানান (alias সাধারণত <code>upload</code>)। এই file আর তার password হারালে ভবিষ্যতে app update দেওয়া যাবে না — নিরাপদে backup রাখুন, কারো সঙ্গে share করবেন না।</p>
+    <p>Release build sign করার জন্য একটা upload keystore বানান (alias সাধারণত <code>upload</code>)। এই file আর তার password হারালে update দেওয়া কঠিন হয়ে যাবে (Play App Signing থাকলে upload key reset-এর আবেদন করতে হতে পারে) — নিরাপদে backup রাখুন, কারো সঙ্গে share করবেন না।</p>
     <h2>ধাপ ৩: Signed AAB build</h2>
     <p>Play Store APK নয়, <strong>AAB (Android App Bundle)</strong> নেয়। GitHub Actions দিয়ে build করলে keystore ও password GitHub Secrets-এ রাখুন, code-এ কখনো নয়। Target API level Play-এর বর্তমান নিয়ম অনুযায়ী রাখুন।</p>
     <h2>ধাপ ৪: Store listing ও privacy policy</h2>
-    <p>Title, short/full description, icon, feature graphic, screenshot সাজান। Ads বা user data থাকলে <strong>privacy policy-র public URL বাধ্যতামূলক</strong> — যেমন এই site-এ <a href="../apps/libravault/privacy.html">LibraVault-এর privacy policy</a> রাখা আছে।</p>
+    <p>Title, short/full description, icon, feature graphic, screenshot সাজান। Play Store listing-এর জন্য <strong>privacy policy-র public URL লাগে</strong> — ads বা user data থাকলে তো বটেই — যেমন এই site-এ <a href="../apps/libravault/privacy.html">LibraVault-এর privacy policy</a> রাখা আছে।</p>
     <h2>ধাপ ৫: Declarations ও submit</h2>
     <p>Data safety form, content rating, target audience, ads declaration সৎভাবে পূরণ করুন। সব check করে তারপর review-তে submit করুন — approval-এর পরই app live হবে।</p>
     <div class="notice">এই tutorial-টা কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা <a href="../apps/">আমার apps</a> ঘুরে আসুন।</div>
