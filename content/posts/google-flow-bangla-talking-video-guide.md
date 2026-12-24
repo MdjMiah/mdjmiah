@@ -57,7 +57,7 @@ Flow তৈরি video বেশিদিন রাখে না — আমা�
 
 ## ধাপ ৬: Edit-এ শেষ কাজ
 
-Download করা clip-এ Flow-র ছোট watermark থাকে (কোণে ✦ চিহ্ন)। Edit-এর সময় হালকা zoom-crop করলেই সেটা frame-এর বাইরে চলে যায়। এর বাইরে বাড়তি কিছু যোগ না করাই ভালো — লেখা বা sticker বসালে video-র আবেগটাই নষ্ট হয়। Background music দিতে চাইলে edit-এর সময় আলাদা করে বসান, generation-এর সময় নয়।
+Download করা clip-এ Flow-র ছোট watermark থাকে (কোণে ✦ চিহ্ন)। সেটা crop করে মুছে ফেলবেন না — platform-এর নিয়ম অনুযায়ী AI-generated content হিসেবে চিহ্নিত/ঘোষণা করে রাখুন। এর বাইরে বাড়তি কিছু যোগ না করাই ভালো — লেখা বা sticker বসালে video-র আবেগটাই নষ্ট হয়। Background music দিতে চাইলে edit-এর সময় আলাদা করে বসান, generation-এর সময় নয়।
 
 ## সাধারণ ভুল ও সমাধান
 
