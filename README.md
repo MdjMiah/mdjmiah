@@ -12,7 +12,7 @@ MdjMiah-এর developer hub site: public tutorial blog + সব app-এর page
 | [`docs/plan/02-features-data-model.md`](docs/plan/02-features-data-model.md) | Feature design, Vault data model, admin ও Muse API |
 | [`docs/plan/03-content-roadmap.md`](docs/plan/03-content-roadmap.md) | Content system, publishing workflow, monetization ও roadmap |
 
-> ⚠️ `docs/` folder repo-তে থাকলেও site-এ public serve হয় না — `_redirects` দিয়ে `/docs/*` block করা আছে এবং `_headers`-এ `noindex` দেওয়া। Deploy-এর পর একবার যাচাই করে নিতে হবে `https://mdjmiah.pages.dev/docs/plan/01-architecture.md` খুললে 404 আসে কিনা।
+> ⚠️ `docs/` folder repo-তে থাকলেও site-এ public serve হয় না — `_redirects` দিয়ে `/docs/*`, `/content/*` ও `/README.md` block করা আছে (Cloudflare Pages-এ 404 rewrite চলে না, তাই `/404.html`-এ 302 redirect) এবং `_headers`-এ `noindex` দেওয়া। Deploy-এর পর যাচাই করতে হবে `https://mdjmiah.pages.dev/docs/plan/01-architecture.md` খুললে plan-এর লেখা না এসে 404 page আসে কিনা।
 
 ### Phase-গুলো
 
@@ -58,6 +58,6 @@ Cloudflare Pages project-এ এই repo connect করে output directory হ�
 
 ## সতর্কতা
 
-- Contact email এখনো placeholder (`contact.html` ও `apps/libravault/privacy.html`-এ চিহ্নিত) — Play Store submit-এর আগে আসল email বসাতে হবে।
+- Contact email হিসেবে এখন Play Console account-এর email-টাই public page-এ আছে (`contact.html` ও `apps/libravault/privacy.html`) — আলাদা support email ব্যবহার করা হবে কিনা, submit-এর আগে সিদ্ধান্ত নিতে হবে।
 - কোনো password, token বা secret এই repo-তে রাখা যাবে না — Vault-এও নয়, শুধু "কোথায় আছে" সেই নির্দেশনা (plan-এর security নিয়ম)।
 - Domain বদলালে সব page-এর canonical/OG URL, `sitemap.xml` আর `robots.txt`-এর ঠিকানা একসঙ্গে বদলাতে হবে।
