@@ -15,6 +15,75 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css">
 <script src="../../assets/app.js"></script>
+<style>
+  /* LibraVault landing — page-specific, uses shared design tokens */
+  .app-hero{padding:64px 0 56px;background:
+    radial-gradient(720px 340px at 12% -10%,var(--accent-soft),transparent 60%),
+    radial-gradient(620px 320px at 92% 0%,color-mix(in srgb,var(--accent-2) 14%,transparent),transparent 60%),
+    var(--bg-soft);border-bottom:1px solid var(--border)}
+  .app-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media(max-width:860px){.app-hero-grid{grid-template-columns:1fr}}
+  .app-id{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+  .app-icon{width:84px;height:84px;border-radius:22px;flex:none;display:grid;place-items:center;
+    font-size:2.5rem;background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    box-shadow:var(--shadow)}
+  .app-id h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .app-id .byline{color:var(--muted);font-weight:600;margin-top:4px}
+  .app-hero .tagline{font-size:1.16rem;color:var(--muted);max-width:600px}
+  .status-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;align-items:center}
+  .hero-note{margin-top:16px;font-size:.9rem;color:var(--muted)}
+  /* Phone mockup */
+  .phone{width:min(290px,80vw);margin:0 auto;aspect-ratio:9/19;border-radius:38px;
+    background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);
+    padding:14px;position:relative}
+  .phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:88px;height:20px;border-radius:999px;background:var(--surface-2)}
+  .phone-screen{height:100%;border-radius:26px;overflow:hidden;background:var(--bg-soft);
+    border:1px solid var(--border);padding:44px 16px 16px;display:flex;flex-direction:column;gap:12px}
+  .mock-search{height:38px;border-radius:999px;background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:.82rem;font-weight:600}
+  .mock-chips{display:flex;gap:6px}
+  .mock-chips span{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted)}
+  .mock-chips span.on{background:var(--accent);color:#fff}
+  .mock-book{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;padding:12px;align-items:center}
+  .mock-cover{width:44px;height:60px;border-radius:6px;flex:none;display:grid;place-items:center;font-size:1.25rem}
+  .c1{background:linear-gradient(150deg,#4f46e5,#0891b2)} .c2{background:linear-gradient(150deg,#b45309,#d4af37)}
+  .c3{background:linear-gradient(150deg,#15803d,#0891b2)} .c4{background:linear-gradient(150deg,#7c3aed,#db2777)}
+  .mock-lines{flex:1;display:flex;flex-direction:column;gap:7px}
+  .mock-lines i{display:block;height:9px;border-radius:99px;background:var(--surface-2)}
+  .mock-lines i.short{width:55%}
+  .mock-player{margin-top:auto;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border-radius:16px;color:#fff;padding:14px;display:flex;align-items:center;gap:12px}
+  .mock-player .play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);
+    display:grid;place-items:center;font-size:1rem;flex:none}
+  .mock-player b{font-size:.85rem;display:block;line-height:1.3}
+  .mock-player small{opacity:.85;font-size:.72rem}
+  .mock-caption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+  /* Screenshot placeholders */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px}
+  .shot{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
+  .shot .phone{width:min(150px,70vw);padding:9px;border-radius:26px}
+  .shot .phone::before{width:56px;height:13px;top:7px}
+  .shot .phone-screen{border-radius:18px;padding:30px 10px 10px;gap:8px}
+  .shot h3{margin-top:16px;font-size:1rem}
+  .shot p{color:var(--muted);font-size:.88rem;margin-top:4px}
+  .shot .soon{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--warn);
+    background:color-mix(in srgb,var(--warn) 14%,transparent);padding:3px 10px;border-radius:999px}
+  /* FAQ */
+  .faq{max-width:800px}
+  .faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:18px 22px;margin-bottom:12px}
+  .faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-weight:800}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{color:var(--muted);margin-top:10px;font-size:.96rem}
+  .legal-note{max-width:800px}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -33,38 +102,196 @@
 </header>
 
 <main>
-  <div class="wrap page-head">
-    <div class="meta" style="margin-bottom:12px">
-      <span class="badge badge-live">Web live</span><span class="tag">Android: Play Store preparation</span><span>by MdjMiah</span>
-    </div>
-    <h1>📚 LibraVault</h1>
-    <p class="sub">Books, audiobooks and cinema from the public domain and open licences — preserved by the Internet Archive, organized in a clean and easy interface.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open LibraVault on the web ↗</a>
-      <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+  <!-- Hero -->
+  <div class="app-hero">
+    <div class="wrap app-hero-grid">
+      <div>
+        <div class="app-id">
+          <div class="app-icon" aria-hidden="true">📚</div>
+          <div>
+            <h1>LibraVault</h1>
+            <p class="byline">by MdjMiah</p>
+          </div>
+        </div>
+        <p class="tagline">Books, audiobooks and cinema from the public domain and open licences — preserved by the Internet Archive, organized in a clean interface where everything is within easy reach.</p>
+        <div class="status-row">
+          <span class="badge badge-live">Web live</span>
+          <span class="badge badge-dev">Android: Play Store preparation</span>
+          <span class="tag">Free</span>
+          <span class="tag">Books · Audio · Film</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open LibraVault on the web ↗</a>
+          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+        </div>
+        <p class="hero-note">The Android version is being prepared for the Play Store and is not published there yet.</p>
+      </div>
+      <div aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="mock-search">🔍 Search books, audio, film…</div>
+            <div class="mock-chips"><span class="on">All</span><span>Books</span><span>Audio</span><span>Film</span></div>
+            <div class="mock-book"><div class="mock-cover c1">📖</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-book"><div class="mock-cover c2">🎧</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-book"><div class="mock-cover c3">🎬</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-player"><span class="play">▶</span><span><b>Now playing</b><small>Audiobook · background playback</small></span></div>
+          </div>
+        </div>
+        <p class="mock-caption">Interface preview — illustrative mockup</p>
+      </div>
     </div>
   </div>
 
-  <article class="wrap prose">
-    <h2>What is LibraVault?</h2>
-    <p>LibraVault helps you browse, read, listen to and watch public-domain and openly licensed material preserved by the Internet Archive — classic books, audiobooks, films, music and more — without digging through a complicated interface. Everything is organized by type, creator, language and licence, so the right item is always within easy reach.</p>
+  <!-- Features -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>What you can do</h2>
+          <p>Classic culture, without digging through a complicated interface.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon" aria-hidden="true">📖</div>
+          <h3>Read classic books</h3>
+          <p>Browse and read public-domain and openly licensed books in a clean, distraction-free reader.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🎧</div>
+          <h3>Listen to audiobooks</h3>
+          <p>Play audiobooks and recordings with background playback, so listening continues while you do other things.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🎬</div>
+          <h3>Watch classic cinema</h3>
+          <p>Discover historic films and moving-image collections preserved for everyone to enjoy.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔍</div>
+          <h3>Search &amp; filter</h3>
+          <p>Find items by title, creator, language, subject and licence — organized by type, so the right thing is easy to reach.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔖</div>
+          <h3>Collections &amp; bookmarks</h3>
+          <p>Save bookmarks, build your own collections and pick up your reading history where you left off, on your device.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">☁️</div>
+          <h3>Optional account sync</h3>
+          <p>Use the app fully without an account. Where available, an optional account can sync your library across devices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Features</h2>
-    <ul>
-      <li>Read books in a clean reader, listen to audiobooks with background playback, and watch classic cinema.</li>
-      <li>Search and filter by creator, language, subject and licence.</li>
-      <li>Bookmarks, collections and reading history saved on your device.</li>
-      <li>Optional account to sync your library across devices, where available.</li>
-      <li>Free to use; the Android version may show ads.</li>
-    </ul>
+  <!-- Screenshots (placeholders until real captures are ready) -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>A look inside</h2>
+          <p>Real screenshots will be added with the Android release. These previews show the planned screens.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <div class="shot">
+          <div class="phone" aria-hidden="true"><div class="phone-screen">
+            <div class="mock-search">🔍 Search…</div>
+            <div class="mock-book"><div class="mock-cover c1">📖</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-book"><div class="mock-cover c4">📕</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-book"><div class="mock-cover c2">🎧</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+          </div></div>
+          <h3>Browse &amp; search</h3>
+          <p>Books, audio and film in one organized catalogue.</p>
+          <span class="soon">Screenshot coming soon</span>
+        </div>
+        <div class="shot">
+          <div class="phone" aria-hidden="true"><div class="phone-screen">
+            <div class="mock-lines" style="gap:10px"><i></i><i></i><i></i><i class="short"></i><i></i><i></i><i></i><i class="short"></i></div>
+          </div></div>
+          <h3>Clean reader</h3>
+          <p>Comfortable reading with nothing in the way.</p>
+          <span class="soon">Screenshot coming soon</span>
+        </div>
+        <div class="shot">
+          <div class="phone" aria-hidden="true"><div class="phone-screen">
+            <div class="mock-cover c3" style="width:100%;height:110px;border-radius:14px;font-size:2rem">🎧</div>
+            <div class="mock-lines"><i></i><i class="short"></i></div>
+            <div class="mock-player"><span class="play">▶</span><span><b>Chapter 1</b><small>Background playback</small></span></div>
+          </div></div>
+          <h3>Audio player</h3>
+          <p>Audiobooks that keep playing in the background.</p>
+          <span class="soon">Screenshot coming soon</span>
+        </div>
+        <div class="shot">
+          <div class="phone" aria-hidden="true"><div class="phone-screen">
+            <div class="mock-book"><div class="mock-cover c2">🔖</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-book"><div class="mock-cover c1">📚</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+            <div class="mock-book"><div class="mock-cover c4">⭐</div><div class="mock-lines"><i></i><i class="short"></i></div></div>
+          </div></div>
+          <h3>Your library</h3>
+          <p>Bookmarks, collections and history in one place.</p>
+          <span class="soon">Screenshot coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>About the content</h2>
-    <p>The Android version is in preparation for the Play Store and is not published there yet; features may differ between the web and Android versions. Licence terms can vary by item — check each item's page on archive.org.</p>
-    <p>LibraVault does not host files itself. Content and metadata are requested directly from the Internet Archive (archive.org). LibraVault is an independent app by MdjMiah and is not affiliated with the Internet Archive.</p>
+  <!-- About the content -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>About the content</h2>
+        </div>
+      </div>
+      <div class="legal-note">
+        <p style="color:var(--muted)">LibraVault focuses on public-domain and openly licensed material preserved by the Internet Archive. Licence terms can vary by item, so always check each item's page on archive.org before reusing anything. Features may differ between the web and Android versions, and the Android version may show ads.</p>
+        <div class="notice">
+          LibraVault does not host files itself — content and metadata are requested directly from the Internet Archive (archive.org). <strong>LibraVault is an independent app by MdjMiah and is not affiliated with the Internet Archive.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Support &amp; legal</h2>
-    <p>For questions about the app, see the <a href="../../contact.html">contact page</a>. How the app handles data is explained in the <a href="privacy.html">LibraVault Privacy Policy</a>.</p>
-  </article>
+  <!-- FAQ -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Frequently asked questions</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is LibraVault free?</summary>
+          <p>Yes. LibraVault is free to use on the web, and the Android version will be free too, supported by ads.</p>
+        </details>
+        <details>
+          <summary>When is the Android app coming?</summary>
+          <p>The Android version is in preparation for the Play Store. It is not published there yet — this page will be updated with the store link once it is live.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No. You can browse, read, listen and watch without an account. An optional account, where available, only syncs your bookmarks and collections across devices.</p>
+        </details>
+        <details>
+          <summary>Where does the content come from?</summary>
+          <p>From the Internet Archive (archive.org), requested directly from their servers. LibraVault focuses on public-domain and openly licensed material; each item's licence is shown on its archive.org page.</p>
+        </details>
+        <details>
+          <summary>How is my data handled?</summary>
+          <p>Bookmarks, collections and history are stored on your device. Full details are in the <a href="privacy.html">LibraVault Privacy Policy</a>.</p>
+        </details>
+      </div>
+      <div class="hero-cta" style="margin-top:34px">
+        <a class="btn btn-primary" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open LibraVault on the web ↗</a>
+        <a class="btn btn-ghost" href="../../contact.html">Contact &amp; support</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
