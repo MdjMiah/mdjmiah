@@ -34,6 +34,7 @@ apps/
     privacy.html            ← App-এর privacy policy (Play Store URL)
 about.html / contact.html / privacy.html / 404.html
 assets/style.css, assets/app.js
+assets/home.css, assets/home.js   ← শুধু home page-এর design ও tutorial search/filter
 sitemap.xml, robots.txt, _headers, _redirects
 docs/plan/                  ← Project plan (public serve হয় না)
 ```

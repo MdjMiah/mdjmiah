@@ -2,7 +2,7 @@
 (function () {
   var saved = null;
   try { saved = localStorage.getItem('mdjmiah-theme'); } catch (e) {}
-  if (saved) {
+  if (saved === 'dark' || saved === 'light') {
     document.documentElement.setAttribute('data-theme', saved);
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -11,8 +11,11 @@
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.querySelector('.theme-btn');
     function paint() {
-      if (btn) btn.textContent =
-        document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      if (!btn) return;
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      // Homepage button holds SVG sun/moon icons — never overwrite them with text.
+      if (!btn.querySelector('svg')) btn.textContent = dark ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
     paint();
     if (btn) btn.addEventListener('click', function () {
