@@ -25,7 +25,8 @@
     var menu = document.querySelector('.menu-btn');
     var links = document.querySelector('.nav-links');
     if (menu && links) menu.addEventListener('click', function () {
-      links.classList.toggle('open');
+      var open = links.classList.toggle('open');
+      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
     var year = document.querySelector('[data-year]');
