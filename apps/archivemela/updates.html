@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchiveMela Updates — Version History &amp; Changelog | MdjMiah</title>
+<meta name="description" content="Status and update history of ArchiveMela by MdjMiah — the archived Android library app, succeeded by LibraVault.">
+<link rel="canonical" href="https://mdjmiah.pages.dev/apps/archivemela/updates">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MdjMiah">
+<meta property="og:title" content="ArchiveMela Updates — Version History &amp; Changelog">
+<meta property="og:description" content="Status and update history of ArchiveMela by MdjMiah — the archived Android library app, succeeded by LibraVault.">
+<meta property="og:url" content="https://mdjmiah.pages.dev/apps/archivemela/updates">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/app.js"></script>
+<style>
+.timeline{position:relative;margin:10px 0 8px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent-2));opacity:.45;border-radius:2px}
+.tl-item{position:relative;padding:0 0 30px}
+.tl-item:last-child{padding-bottom:6px}
+.tl-item::before{content:"";position:absolute;left:-30px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.tl-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.tl-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.tl-date{font-weight:700;color:var(--accent)}
+.tl-card h2{font-size:1.18rem;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+.tl-card p{margin:8px 0}
+.tl-card ul{margin:8px 0 4px 20px}
+.tl-card li{margin:5px 0}
+.back-link{display:inline-block;margin-bottom:14px;font-weight:600;font-size:.93rem}
+@media(max-width:560px){.timeline{padding-left:26px}.tl-item::before{left:-23px;width:12px;height:12px}.tl-card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../"><span class="brand-mark">M</span> MdjMiah</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../blog/">Tutorials</a>
+      <a href="../" class="active">Apps</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <a class="back-link" href="./">← Back to ArchiveMela</a>
+    <div class="meta" style="margin-bottom:12px">
+      <span class="badge badge-dev">Archived</span><span class="tag">Android</span><span class="tag">Library</span><span>by MdjMiah</span>
+    </div>
+    <h1>🏛️ ArchiveMela Updates</h1>
+    <p class="sub">ArchiveMela's status and history in one place — newest first.</p>
+  </div>
+
+  <article class="wrap prose">
+    <!-- ============================================================
+         UPDATES TIMELINE — MAINTENANCE RULE
+         নতুন update entry সবসময় এই timeline-এর সবার উপরে যোগ হবে
+         (সবচেয়ে নতুনটা প্রথমে)। প্রতিটা entry-তে থাকবে: তারিখ,
+         version/status badge, শিরোনাম, আর details bullet list।
+         নিচের একটি <div class="tl-item">…</div> block copy করে
+         ঠিক এই comment-এর নিচে, timeline-এর প্রথম entry হিসেবে বসাও।
+         ============================================================ -->
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta"><span class="badge badge-dev">Archived</span></div>
+          <h2>ArchiveMela is archived — LibraVault carries on</h2>
+          <ul>
+            <li>ArchiveMela is archived and is no longer actively developed; no further updates are planned for this app.</li>
+            <li>Its successor, <a href="../libravault/">LibraVault</a>, carries the idea forward — books, audiobooks and cinema, organized by type, creator, language and licence.</li>
+            <li>LibraVault is live on the web today, with the Android app in Play Store preparation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta"><span class="badge badge-dev">The beginning</span></div>
+          <h2>An Android library for the Internet Archive</h2>
+          <ul>
+            <li>ArchiveMela was MdjMiah's Android library app built on the Internet Archive's public API.</li>
+            <li>Search books by title, author and subject, browse collections, and read on the device with a simple, focused reader.</li>
+            <li>Built natively for Android with Kotlin and Jetpack Compose.</li>
+            <li>It proved the idea — and showed how much better the experience could be, which is what LibraVault rebuilds properly.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">Questions about ArchiveMela? See the <a href="../../contact.html">contact page</a> or the <a href="../libravault/privacy.html">LibraVault Privacy</a>.</div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../../"><span class="brand-mark">M</span> MdjMiah</a>
+        <p style="margin-top:12px">Developer, content creator ও শিক্ষামূলক video নির্মাতা।</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../../blog/">Tutorials</a></li>
+          <li><a href="../">Apps</a></li>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../../privacy.html">Privacy Policy</a></li>
+          <li><a href="../libravault/privacy.html">LibraVault Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> MdjMiah. সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>Made with care in West Bengal</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
