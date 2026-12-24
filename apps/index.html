@@ -4,17 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps — MdjMiah</title>
-<meta name="description" content="MdjMiah-এর তৈরি সব app ও project — LibraVault, DeshExam, VidSkill Studio। প্রতিটা app-এর page ও privacy policy।">
+<meta name="description" content="MdjMiah-এর তৈরি সব app ও project — LibraVault, DeshExam, VidSkill Studio, ArchiveMela। প্রতিটা app-এর page, status ও privacy policy।">
 <link rel="canonical" href="https://mdjmiah.pages.dev/apps/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MdjMiah">
 <meta property="og:title" content="Apps — MdjMiah">
-<meta property="og:description" content="সব app ও project এক জায়গায় — page, privacy policy ও linkসহ।">
+<meta property="og:description" content="সব app ও project এক জায়গায় — page, status, privacy policy ও linkসহ।">
 <meta property="og:url" content="https://mdjmiah.pages.dev/apps/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js"></script>
+<style>
+  /* Apps directory — page-specific, built on the shared design tokens */
+  .apps-hero{padding:60px 0 44px;background:
+    radial-gradient(700px 320px at 12% -10%,var(--accent-soft),transparent 60%),
+    radial-gradient(600px 300px at 92% 0%,color-mix(in srgb,var(--accent-2) 14%,transparent),transparent 60%),
+    var(--bg-soft);border-bottom:1px solid var(--border)}
+  .apps-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .apps-hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .apps-hero .sub{color:var(--muted);margin-top:14px;font-size:1.08rem;max-width:700px}
+  .apps-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:14px 20px;min-width:132px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.45rem;font-weight:800;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.85rem;font-weight:600}
+
+  .apps-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    flex-wrap:wrap;margin-bottom:24px}
+  .apps-toolbar .count{color:var(--muted);font-size:.92rem;font-weight:600}
+
+  .app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:22px}
+  .app-card{position:relative;background:var(--surface);border:1px solid var(--border);
+    border-radius:20px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .app-card:hover{transform:translateY(-4px);
+    border-color:color-mix(in srgb,var(--accent) 50%,var(--border));
+    box-shadow:0 18px 40px rgba(20,24,60,.14)}
+  html[data-theme="dark"] .app-card:hover{box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  .app-card .top{display:flex;align-items:flex-start;gap:16px}
+  .app-icon{width:60px;height:60px;border-radius:16px;flex:none;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px rgba(20,24,60,.18)}
+  .icon-libravault{background:linear-gradient(135deg,#4f46e5,#0891b2)}
+  .icon-deshexam{background:linear-gradient(135deg,#b45309,#d97706)}
+  .icon-vidskill{background:linear-gradient(135deg,#7c3aed,#db2777)}
+  .icon-archivemela{background:linear-gradient(135deg,#0f766e,#0891b2)}
+  .app-card h2{font-size:1.22rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .app-card h2 a{color:var(--text)}
+  .app-card h2 a:hover{text-decoration:none;color:var(--accent)}
+  .app-card h2 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+  .app-card .kind{color:var(--muted);font-size:.86rem;font-weight:600;margin-top:2px}
+  .app-card p{color:var(--muted);font-size:.96rem;flex:1}
+  .status{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;
+    font-weight:700;font-size:.8rem;width:fit-content}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .status-live{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
+  .status-prep{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+  .status-off{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+  .platforms{display:flex;gap:8px;flex-wrap:wrap}
+  .platform{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--surface-2);
+    border:1px solid var(--border);padding:3px 11px;border-radius:999px}
+  .app-links{position:relative;z-index:1;display:flex;gap:18px;flex-wrap:wrap;
+    border-top:1px solid var(--border);padding-top:14px;font-weight:700;font-size:.93rem}
+  .app-links a{display:inline-flex;align-items:center;gap:5px}
+  .app-links .arrow{transition:transform .15s ease}
+  .app-card:hover .app-links .main-link .arrow{transform:translateX(3px)}
+  .app-card[hidden]{display:none}
+
+  .apps-note{margin-top:36px;background:var(--accent-soft);
+    border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+    border-radius:16px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .apps-note p{flex:1;min-width:240px;font-size:.98rem}
+  .apps-note .btn{position:relative;z-index:1}
+  @media(max-width:560px){
+    .app-card{padding:22px}
+    .app-icon{width:52px;height:52px;font-size:1.3rem;border-radius:14px}
+    .stat{min-width:calc(50% - 7px)}
+  }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -33,43 +102,117 @@
 </header>
 
 <main>
-  <div class="wrap page-head">
-    <h1>আমার Apps ও Project</h1>
-    <p class="sub">প্রতিটা app-এর নিজস্ব page এখানে — তথ্য, privacy policy আর দরকারি link এক জায়গায়। নতুন app এলে এখানেই যোগ হবে।</p>
+  <div class="apps-hero">
+    <div class="wrap">
+      <span class="eyebrow">App Directory</span>
+      <h1>আমার Apps ও <span class="grad">Project</span></h1>
+      <p class="sub">প্রতিটা app-এর নিজস্ব page এখানে — তথ্য, বর্তমান status, privacy policy আর দরকারি link এক জায়গায়। কোনটা live, কোনটা প্রস্তুতিতে — সব সৎভাবে লেখা আছে। নতুন app এলে এখানেই যোগ হবে।</p>
+      <div class="apps-stats" aria-label="সংক্ষেপে">
+        <div class="stat"><b>4</b><span>মোট app / project</span></div>
+        <div class="stat"><b>2</b><span>এখন live</span></div>
+        <div class="stat"><b>1</b><span>Play Store প্রস্তুতিতে</span></div>
+        <div class="stat"><b>0 টাকা</b><span>সবগুলোই free</span></div>
+      </div>
+    </div>
   </div>
 
-  <section class="block" style="padding-top:28px">
+  <section class="block" style="padding-top:36px">
     <div class="wrap">
-      <div class="grid">
-        <article class="card">
-          <div class="icon">📚</div>
-          <h3><a href="libravault/">LibraVault</a></h3>
-          <p>Public-domain ও open-licensed বই, audiobook আর cinema — Internet Archive-এর বিশাল সংগ্রহ সহজ interface-এ পড়ুন, শুনুন, দেখুন।</p>
-          <div class="meta"><span class="badge badge-live">Web live</span><span class="tag">Android: Play Store preparation</span></div>
-          <div class="card-links">
-            <a href="libravault/">App page</a>
+      <div class="apps-toolbar">
+        <div class="chips" role="group" aria-label="App filter">
+          <button class="chip active" type="button" data-filter="all">সব</button>
+          <button class="chip" type="button" data-filter="live">Live</button>
+          <button class="chip" type="button" data-filter="android">Android</button>
+          <button class="chip" type="button" data-filter="web">Web</button>
+        </div>
+        <span class="count" id="apps-count">4টি app দেখানো হচ্ছে</span>
+      </div>
+
+      <div class="app-grid" id="app-grid">
+        <article class="app-card" data-tags="live android web">
+          <div class="top">
+            <div class="app-icon icon-libravault" aria-hidden="true">L</div>
+            <div>
+              <h2><a href="libravault/">LibraVault</a></h2>
+              <div class="kind">Digital Library</div>
+            </div>
+          </div>
+          <span class="status status-prep">Android: Play Store প্রস্তুতি চলছে</span>
+          <p>Public-domain ও open-licensed বই, audiobook আর classic cinema — বিশাল open archive সংগ্রহ সহজ interface-এ পড়ুন, শুনুন, দেখুন। Web version এখনই live।</p>
+          <div class="platforms">
+            <span class="platform">🌐 Web — live</span>
+            <span class="platform">🤖 Android — আসছে</span>
+          </div>
+          <div class="app-links">
+            <a class="main-link" href="libravault/">App page <span class="arrow">→</span></a>
             <a href="libravault/privacy.html">Privacy Policy</a>
           </div>
         </article>
-        <article class="card">
-          <div class="icon">🎓</div>
-          <h3>DeshExam</h3>
-          <p>West Bengal Bengali-medium ছাত্রছাত্রীদের exam preparation — class-wise পড়াশোনা, mock test আর quiz।</p>
-          <div class="meta"><span class="badge badge-dev">Currently unavailable</span><span class="tag">Education</span><span class="tag">Android</span></div>
+
+        <article class="app-card" data-tags="android">
+          <div class="top">
+            <div class="app-icon icon-deshexam" aria-hidden="true">D</div>
+            <div>
+              <h2><a href="deshexam/">DeshExam</a></h2>
+              <div class="kind">Exam Preparation</div>
+            </div>
+          </div>
+          <span class="status status-off">Currently unavailable</span>
+          <p>West Bengal Bengali-medium ছাত্রছাত্রীদের exam preparation — class-wise পড়াশোনা, mock test আর quiz। App-টা এখন পাওয়া যাচ্ছে না, নতুন করে সাজানোর পরিকল্পনা আছে।</p>
+          <div class="platforms">
+            <span class="platform">🤖 Android</span>
+            <span class="platform">🎓 Education</span>
+          </div>
+          <div class="app-links">
+            <a class="main-link" href="deshexam/">App page <span class="arrow">→</span></a>
+          </div>
         </article>
-        <article class="card">
-          <div class="icon">🎞️</div>
-          <h3><a href="https://vidskill.pages.dev/" target="_blank" rel="noopener">VidSkill Studio</a></h3>
-          <p>Video তৈরির skill file-গুলো এক web app-এ — channel, topic, style ও length বেছে নিলেই step-by-step production guide।</p>
-          <div class="meta"><span class="badge badge-live">Live</span><span class="tag">Web App</span></div>
-          <div class="card-links"><a href="https://vidskill.pages.dev/" target="_blank" rel="noopener">Visit site ↗</a></div>
+
+        <article class="app-card" data-tags="live web">
+          <div class="top">
+            <div class="app-icon icon-vidskill" aria-hidden="true">V</div>
+            <div>
+              <h2><a href="vidskill/">VidSkill Studio</a></h2>
+              <div class="kind">Video Production Web App</div>
+            </div>
+          </div>
+          <span class="status status-live">Live — v3.7.1</span>
+          <p>Video তৈরির skill file-গুলো এক web app-এ — channel, topic, style, length ও mode বেছে নিলেই step-by-step সম্পূর্ণ production guide।</p>
+          <div class="platforms">
+            <span class="platform">🌐 Web App</span>
+            <span class="platform">🎞️ Creator Tool</span>
+          </div>
+          <div class="app-links">
+            <a class="main-link" href="vidskill/">App page <span class="arrow">→</span></a>
+            <a href="https://vidskill.pages.dev/" target="_blank" rel="noopener">Visit site ↗</a>
+          </div>
         </article>
-        <article class="card">
-          <div class="icon">🏛️</div>
-          <h3>ArchiveMela</h3>
-          <p>Internet Archive-এর বই খোঁজা ও পড়ার Android library app — LibraVault-এর আগের প্রজন্মের কাজ।</p>
-          <div class="meta"><span class="badge badge-dev">Archived</span><span class="tag">Android</span></div>
+
+        <article class="app-card" data-tags="android">
+          <div class="top">
+            <div class="app-icon icon-archivemela" aria-hidden="true">A</div>
+            <div>
+              <h2><a href="archivemela/">ArchiveMela</a></h2>
+              <div class="kind">Android Library App</div>
+            </div>
+          </div>
+          <span class="status status-off">Archived</span>
+          <p>Internet Archive-এর বই খোঁজা ও পড়ার Android library app — LibraVault-এর আগের প্রজন্মের কাজ, এখন archive-এ রাখা।</p>
+          <div class="platforms">
+            <span class="platform">🤖 Android</span>
+            <span class="platform">📚 Library</span>
+          </div>
+          <div class="app-links">
+            <a class="main-link" href="archivemela/">App page <span class="arrow">→</span></a>
+          </div>
         </article>
+      </div>
+
+      <div class="empty-state" id="apps-empty">এই filter-এ কোনো app নেই।</div>
+
+      <div class="apps-note">
+        <p><strong>প্রতিটা app-এর privacy policy</strong> তার নিজের page-এই পাবেন — Play Store-এর জন্যও একই link ব্যবহার হয়। কোনো প্রশ্ন বা মতামত থাকলে জানান।</p>
+        <a class="btn btn-primary" href="../contact.html">যোগাযোগ করুন</a>
       </div>
     </div>
   </section>
@@ -105,5 +248,30 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.apps-toolbar .chip');
+  var cards = document.querySelectorAll('#app-grid .app-card');
+  var count = document.getElementById('apps-count');
+  var empty = document.getElementById('apps-empty');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function (card) {
+        var tags = (card.getAttribute('data-tags') || '').split(' ');
+        var show = f === 'all' || tags.indexOf(f) !== -1;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      count.textContent = shown + 'টি app দেখানো হচ্ছে';
+      empty.style.display = shown === 0 ? 'block' : 'none';
+    });
+  });
+})();
+</script>
 </body>
 </html>
