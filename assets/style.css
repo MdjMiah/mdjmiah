@@ -51,6 +51,7 @@ img{max-width:100%}
 .menu-btn{display:none;border:1px solid var(--border);background:var(--surface);color:var(--text);
   width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem}
 @media(max-width:720px){
+  .nav{gap:14px}
   .menu-btn{display:block}
   .nav-links{
     display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;
@@ -84,7 +85,7 @@ section.block{padding:56px 0}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
 .section-head h2{font-size:1.7rem;font-weight:800;letter-spacing:-.01em}
 .section-head p{color:var(--muted);margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
 .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
@@ -118,7 +119,7 @@ section.block{padding:56px 0}
 .page-head{padding:52px 0 8px}
 .page-head h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .page-head .sub{color:var(--muted);margin-top:10px;font-size:1.05rem;max-width:720px}
-.prose{max-width:760px;padding:28px 0 64px;font-size:1.03rem}
+.prose{max-width:760px;padding:28px 20px 64px;font-size:1.03rem}
 .prose h2{font-size:1.35rem;font-weight:700;margin:34px 0 10px}
 .prose h3{font-size:1.12rem;font-weight:700;margin:26px 0 8px}
 .prose p{margin:12px 0;color:color-mix(in srgb,var(--text) 88%,var(--muted))}
