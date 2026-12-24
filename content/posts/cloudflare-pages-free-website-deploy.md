@@ -15,7 +15,7 @@ featured: false
 
 ## এই tutorial শেষে যা পারবেন
 
-নিজের website বা web app Cloudflare Pages-এ সম্পূর্ণ free deploy করতে পারবেন — hosting খরচ ০, আর GitHub-এ code push করলেই site নিজে থেকে update হয়ে যাবে। আমার LibraVault (ebookmela.co.in) আর VidSkill Studio দুটোই এভাবেই চলছে।
+নিজের website বা web app Cloudflare Pages-এর free tier-এ deploy করতে পারবেন — free tier-এর সীমার মধ্যে hosting খরচ ০, আর GitHub-এ code push করলেই site নিজে থেকে update হয়ে যাবে। আমার LibraVault (ebookmela.co.in) আর VidSkill Studio দুটোই এভাবেই চলছে।
 
 ## যা যা লাগবে
 
