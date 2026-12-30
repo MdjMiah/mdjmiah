@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — MdjMiah Developer Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%230891b2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body>
+
+<!-- Loading -->
+<div id="view-loading" class="center-view" role="status" aria-live="polite">
+  <div class="spinner" aria-hidden="true"></div>
+  <p id="loading-text">Loading admin panel…</p>
+</div>
+
+<!-- Login -->
+<div id="view-login" class="center-view" hidden>
+  <main class="login-card">
+    <div class="brand-mark" aria-hidden="true">M</div>
+    <h1>MdjMiah Developer Hub</h1>
+    <p class="login-sub">Admin panel — sign in with the owner Google account to manage apps, tutorials and the private developer vault.</p>
+    <button id="btn-signin" class="btn btn-google" type="button">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      Sign in with Google
+    </button>
+    <p id="login-error" class="alert alert-error" role="alert" hidden></p>
+    <p class="login-note">Only the owner account has access. Every other account is denied by Firestore security rules.</p>
+    <a class="back-link" href="../">← Back to the public site</a>
+  </main>
+</div>
+
+<!-- Access denied / first setup -->
+<div id="view-denied" class="center-view" hidden>
+  <main class="login-card wide">
+    <div class="brand-mark warn" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <h1>Access not granted yet</h1>
+    <p class="login-sub">You are signed in, but this account cannot read the private vault. That is expected on first setup — the account UID must be added to the Firestore rules allowlist.</p>
+    <div class="setup-card">
+      <h2>First setup — your account</h2>
+      <dl>
+        <dt>Email</dt><dd id="denied-email">—</dd>
+        <dt>UID</dt><dd><code id="denied-uid">—</code>
+          <button id="btn-copy-uid" class="btn btn-small btn-ghost" type="button">Copy UID</button></dd>
+      </dl>
+      <ol class="setup-steps">
+        <li>Firebase console → <strong>Firestore Database</strong> → create database (Production mode, location <strong>asia-south1 / India</strong>) if not created yet.</li>
+        <li><strong>Authentication → Sign-in method → Google</strong> must be enabled.</li>
+        <li><strong>Firestore → Rules</strong>: paste the project rules with this UID in the admin allowlist, then <strong>Publish</strong>.</li>
+        <li>Reload this page — the full panel will open.</li>
+      </ol>
+      <p id="denied-detail" class="muted small"></p>
+    </div>
+    <div class="row gap">
+      <button id="btn-denied-retry" class="btn btn-primary" type="button">Check again</button>
+      <button id="btn-denied-signout" class="btn btn-ghost" type="button">Sign out</button>
+    </div>
+  </main>
+</div>
+
+<!-- App shell -->
+<div id="view-app" class="shell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <div>
+        <strong>MdjMiah Hub</strong>
+        <span>Admin panel</span>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="Admin sections">
+      <button type="button" data-section="dashboard" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard</button>
+      <button type="button" data-section="apps" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+        Apps</button>
+      <button type="button" data-section="updates" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+        Updates</button>
+      <button type="button" data-section="tutorials" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        Tutorials</button>
+      <button type="button" data-section="vault" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg>
+        Vault</button>
+      <button type="button" data-section="media" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        Media</button>
+      <button type="button" data-section="settings" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Settings</button>
+    </nav>
+    <div class="side-foot">
+      <p class="side-user" id="side-user">—</p>
+      <div class="row gap">
+        <a class="btn btn-small btn-ghost" href="../">View site</a>
+        <button id="btn-signout" class="btn btn-small btn-ghost" type="button">Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button id="btn-menu" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 id="page-title">Dashboard</h1>
+      <button id="btn-export" class="btn btn-small btn-ghost" type="button">Export JSON backup</button>
+    </header>
+    <main class="content" id="content">
+      <section id="section-dashboard" class="panel-section"></section>
+      <section id="section-apps" class="panel-section" hidden></section>
+      <section id="section-updates" class="panel-section" hidden></section>
+      <section id="section-tutorials" class="panel-section" hidden></section>
+      <section id="section-vault" class="panel-section" hidden></section>
+      <section id="section-media" class="panel-section" hidden></section>
+      <section id="section-settings" class="panel-section" hidden></section>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+  // Fallback: if the Firebase SDK CDN import in admin.js fails (offline or
+  // blocked), the module never runs and window.__adminReady is never set.
+  // After 10 seconds, replace the loading message with a clear error.
+  setTimeout(function () {
+    if (window.__adminReady) return;
+    var loading = document.getElementById("view-loading");
+    if (!loading || loading.hidden) return;
+    loading.innerHTML =
+      '<main class="login-card">' +
+      '<div class="brand-mark warn" aria-hidden="true">!</div>' +
+      '<h1>Admin panel could not load</h1>' +
+      '<p class="login-sub">The Firebase library could not be downloaded. ' +
+      'Please check your internet connection, then reload this page. ' +
+      'If it keeps failing, a network filter or browser extension may be blocking Google services (gstatic.com).</p>' +
+      '<button class="btn btn-primary" type="button" onclick="location.reload()">Reload</button>' +
+      '<a class="back-link" href="../">← Back to the public site</a>' +
+      "</main>";
+  }, 10000);
+</script>
+<script type="module" src="../assets/admin.js"></script>
+</body>
+</html>
