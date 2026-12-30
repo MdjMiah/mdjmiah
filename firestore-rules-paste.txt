@@ -1,0 +1,95 @@
+rules_version = '2';
+// MdjMiah Developer Hub — Firebase project: mdjmiahdev
+// ============================================================
+// OWNER ACTION REQUIRED BEFORE PUBLISHING THESE RULES:
+// Admin UID: owner Google account (set 2026-12-31).
+// (Firebase Console > Authentication > Users, after first Google sign-in
+// at /admin/). Until then NO ONE can write or read private data — by design.
+// Never put passwords/tokens/keys in Firestore; vault = pointers only.
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in ['7IYfaE2yDLVzF79vCxmCym8EtUs2']
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function isPublished() {
+      return resource.data.status == 'published';
+    }
+    // Basic shape validation for admin writes (does not restrict the
+    // documented CRUD fields; only status enum + sane string sizes).
+    function validStatus(d) {
+      return !('status' in d) || d.status in ['draft', 'review', 'published', 'archived'];
+    }
+    function validStrings(d) {
+      return (!('name' in d) || (d.name is string && d.name.size() <= 200))
+        && (!('title' in d) || (d.title is string && d.title.size() <= 300))
+        && (!('slug' in d) || (d.slug is string && d.slug.size() <= 120))
+        && (!('tagline' in d) || (d.tagline is string && d.tagline.size() <= 500))
+        && (!('excerpt' in d) || (d.excerpt is string && d.excerpt.size() <= 1000))
+        && (!('description' in d) || (d.description is string && d.description.size() <= 20000))
+        && (!('body' in d) || (d.body is string && d.body.size() <= 100000))
+        && (!('bodyMarkdown' in d) || (d.bodyMarkdown is string && d.bodyMarkdown.size() <= 200000))
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 20000));
+    }
+    function validWrite() {
+      return validStatus(request.resource.data) && validStrings(request.resource.data);
+    }
+
+    // Public content: read only when published; write only admin.
+    // NOTE: rules are not filters — public list queries MUST include
+    // where('status', '==', 'published') or the whole query is denied.
+    match /apps/{slug} {
+      allow get: if isPublished() || isAdmin();
+      allow list: if isAdmin() || resource.data.status == 'published';
+      allow create, update: if isAdmin() && validWrite();
+      allow delete: if isAdmin();
+
+      match /updates/{updateId} {
+        allow get: if isPublished() || isAdmin();
+        allow list: if isAdmin() || resource.data.status == 'published';
+        allow create, update: if isAdmin() && validWrite();
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /tutorials/{slug} {
+      allow get: if isPublished() || isAdmin();
+      allow list: if isAdmin() || resource.data.status == 'published';
+      allow create, update: if isAdmin() && validWrite();
+      allow delete: if isAdmin();
+    }
+
+    // Private developer vault: admin only, no public access at all.
+    match /vaultProjects/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validWrite();
+      allow delete: if isAdmin();
+    }
+
+    match /siteSettings/public {
+      allow read: if true;
+      allow create, update: if isAdmin() && validWrite();
+      allow delete: if isAdmin();
+    }
+    match /siteSettings/private {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validWrite();
+      allow delete: if isAdmin();
+    }
+
+    match /adminLogs/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validWrite();
+      allow delete: if isAdmin();
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
