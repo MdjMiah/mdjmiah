@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Android app Play Store-এ publish করার ধাপ — MdjMiah</title>
-<meta name="description" content="Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।">
+<title>Android app Google Play Store-এ publish করার সম্পূর্ণ গাইড (A to Z) — MdjMiah</title>
+<meta name="description" content="Developer account, keystore, signed AAB, testing track, store listing, privacy policy, data safety, declarations, review ও rejection সমাধানসহ Play Store publish-এর সম্পূর্ণ A-to-Z Bengali guide — বাস্তব অভিজ্ঞতা থেকে।">
 <link rel="canonical" href="https://mdjmiah.pages.dev/blog/android-app-play-store-publish.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MdjMiah">
 <meta property="og:title" content="Android app Play Store-এ publish করার ধাপ">
-<meta property="og:description" content="Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।">
+<meta property="og:description" content="Developer account, keystore, signed AAB, testing track, store listing, privacy policy, data safety, declarations, review ও rejection সমাধানসহ Play Store publish-এর সম্পূর্ণ A-to-Z Bengali guide — বাস্তব অভিজ্ঞতা থেকে।">
 <meta property="og:url" content="https://mdjmiah.pages.dev/blog/android-app-play-store-publish.html">
 <meta property="og:image" content="https://mdjmiah.pages.dev/assets/covers/android-app-play-store-publish.svg">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,6 +47,14 @@
 .toc-sidebar .toc a:hover{color:var(--accent);text-decoration:none;background:var(--surface-2)}
 .toc-sidebar .toc a.active{color:var(--accent);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
 }
+.checklist{list-style:none;margin-left:2px}
+.checklist li{padding-left:30px;position:relative}
+.checklist li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--accent);border-radius:5px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.related-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;text-decoration:none;color:inherit}
+.related-card strong{display:block;margin-bottom:6px}
+.related-card span{color:var(--muted);font-size:.92rem}
+.table-wrap{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -66,9 +74,9 @@
 </header>
 <main>
   <div class="wrap page-head">
-    <div class="meta" style="margin-bottom:12px"><span class="tag">Android</span><span>২৪ ডিসেম্বর ২০২৬</span><span>· MdjMiah</span></div>
-    <h1>Android app Play Store-এ publish করার ধাপ</h1>
-    <p class="sub">Keystore, signed AAB, store listing, privacy policy থেকে review submit পর্যন্ত — বাস্তব অভিজ্ঞতা থেকে সাজানো guide।</p>
+    <div class="meta" style="margin-bottom:12px"><span class="tag">Android</span><span>আপডেট: ৩১ ডিসেম্বর ২০২৬</span><span>· MdjMiah</span><span>· পড়তে লাগবে প্রায় ১৪ মিনিট</span></div>
+    <h1>Android app Google Play Store-এ publish করার সম্পূর্ণ গাইড</h1>
+    <p class="sub">Developer account থেকে review, rejection সমাধান আর update পর্যন্ত — শুরু থেকে শেষ, কোনো ধাপ বাদ না দিয়ে। LibraVault publish-এর বাস্তব অভিজ্ঞতা থেকে সাজানো।</p>
       <figure class="post-hero">
       <img src="../assets/covers/android-app-play-store-publish.svg" alt="Google Play-এ app publish — keystore থেকে review পর্যন্ত" width="1200" height="630" loading="eager">
       <figcaption>Cover: phone-এ Play Store listing ও release checklist</figcaption>
@@ -79,11 +87,23 @@
       <nav class="toc" aria-label="সূচিপত্র">
         <h2>এই গাইডে যা যা আছে</h2>
       <ol>
-        <li><a href="#play-console-account">ধাপ ১: Play Console account</a></li>
-        <li><a href="#upload-keystore">ধাপ ২: Upload keystore</a></li>
-        <li><a href="#signed-aab">ধাপ ৩: Signed AAB build</a></li>
-        <li><a href="#store-listing">ধাপ ৪: Store listing ও privacy policy</a></li>
-        <li><a href="#declarations-submit">ধাপ ৫: Declarations ও submit</a></li>
+        <li><a href="#overview">Play Store publish আসলে কী — পুরো ছবিটা</a></li>
+        <li><a href="#requirements">শুরু করার আগে যা যা লাগবে</a></li>
+        <li><a href="#play-console-account">ধাপ ১: Play Console developer account</a></li>
+        <li><a href="#app-preparation">ধাপ ২: App-এর technical প্রস্তুতি</a></li>
+        <li><a href="#upload-keystore">ধাপ ৩: Signing key ও upload keystore</a></li>
+        <li><a href="#signed-aab">ধাপ ৪: Signed AAB build করা</a></li>
+        <li><a href="#testing-tracks">ধাপ ৫: Testing track — internal, closed, open</a></li>
+        <li><a href="#store-listing">ধাপ ৬: Store listing সাজানো</a></li>
+        <li><a href="#privacy-data-safety">ধাপ ৭: Privacy policy ও data safety</a></li>
+        <li><a href="#declarations">ধাপ ৮: বাকি declarations — rating, audience, ads, app access</a></li>
+        <li><a href="#release-rollout">ধাপ ৯: Production release ও staged rollout</a></li>
+        <li><a href="#review">ধাপ ১০: Review — Google কী দেখে, কতদিন লাগে</a></li>
+        <li><a href="#rejection-reasons">সাধারণ rejection-এর কারণ ও সমাধান</a></li>
+        <li><a href="#templates">Copy-paste template: description-এর কাঠামো</a></li>
+        <li><a href="#post-publish">Publish-এর পর: update ও যত্ন</a></li>
+        <li><a href="#faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</a></li>
+        <li><a href="#checklist">শেষ checklist</a></li>
       </ol>
       </nav>
     </aside>
@@ -92,25 +112,259 @@
     <details class="toc toc-mobile" data-auto-toc="mobile">
       <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>এই গাইডে যা যা আছে</summary>
       <ol>
-        <li><a href="#play-console-account">ধাপ ১: Play Console account</a></li>
-        <li><a href="#upload-keystore">ধাপ ২: Upload keystore</a></li>
-        <li><a href="#signed-aab">ধাপ ৩: Signed AAB build</a></li>
-        <li><a href="#store-listing">ধাপ ৪: Store listing ও privacy policy</a></li>
-        <li><a href="#declarations-submit">ধাপ ৫: Declarations ও submit</a></li>
+        <li><a href="#overview">Play Store publish আসলে কী — পুরো ছবিটা</a></li>
+        <li><a href="#requirements">শুরু করার আগে যা যা লাগবে</a></li>
+        <li><a href="#play-console-account">ধাপ ১: Play Console developer account</a></li>
+        <li><a href="#app-preparation">ধাপ ২: App-এর technical প্রস্তুতি</a></li>
+        <li><a href="#upload-keystore">ধাপ ৩: Signing key ও upload keystore</a></li>
+        <li><a href="#signed-aab">ধাপ ৪: Signed AAB build করা</a></li>
+        <li><a href="#testing-tracks">ধাপ ৫: Testing track — internal, closed, open</a></li>
+        <li><a href="#store-listing">ধাপ ৬: Store listing সাজানো</a></li>
+        <li><a href="#privacy-data-safety">ধাপ ৭: Privacy policy ও data safety</a></li>
+        <li><a href="#declarations">ধাপ ৮: বাকি declarations — rating, audience, ads, app access</a></li>
+        <li><a href="#release-rollout">ধাপ ৯: Production release ও staged rollout</a></li>
+        <li><a href="#review">ধাপ ১০: Review — Google কী দেখে, কতদিন লাগে</a></li>
+        <li><a href="#rejection-reasons">সাধারণ rejection-এর কারণ ও সমাধান</a></li>
+        <li><a href="#templates">Copy-paste template: description-এর কাঠামো</a></li>
+        <li><a href="#post-publish">Publish-এর পর: update ও যত্ন</a></li>
+        <li><a href="#faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</a></li>
+        <li><a href="#checklist">শেষ checklist</a></li>
       </ol>
     </details>
-    <p>নিজের Android app Play Store-এ তোলা কঠিন নয়, তবে ধাপগুলো ঠিক ক্রমে করা জরুরি। LibraVault app-এর Play Store প্রস্তুতির অভিজ্ঞতা থেকে পুরো পথটা সাজিয়ে দিলাম — app-টি <strong>৩০ ডিসেম্বর ২০২৬ থেকে Google Play-তে live</strong>: <a href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener">LibraVault: Books &amp; Audio — Google Play</a>।</p>
-    <h2 id="play-console-account">ধাপ ১: Play Console account</h2>
-    <p>Developer account খুলতে একবারের registration fee ও identity verification লাগে। Account পুরনো হলে closed testing-এর শর্ত সাধারণত লাগে না, নতুন personal account-এ ১২ জন tester নিয়ে ১৪ দিনের closed test লাগতে পারে — নিজের account-এর ক্ষেত্রে শর্তটা Play Console-এই যাচাই করে নিন, নিয়ম বদলাতে পারে।</p>
-    <h2 id="upload-keystore">ধাপ ২: Upload keystore</h2>
-    <p>Release build sign করার জন্য একটা upload keystore বানান (alias সাধারণত <code>upload</code>)। এই file আর তার password হারালে update দেওয়া কঠিন হয়ে যাবে (Play App Signing থাকলে upload key reset-এর আবেদন করতে হতে পারে) — নিরাপদে backup রাখুন, কারো সঙ্গে share করবেন না।</p>
-    <h2 id="signed-aab">ধাপ ৩: Signed AAB build</h2>
-    <p>Play Store APK নয়, <strong>AAB (Android App Bundle)</strong> নেয়। GitHub Actions দিয়ে build করলে keystore ও password GitHub Secrets-এ রাখুন, code-এ কখনো নয়। Target API level Play-এর বর্তমান নিয়ম অনুযায়ী রাখুন।</p>
-    <h2 id="store-listing">ধাপ ৪: Store listing ও privacy policy</h2>
-    <p>Title, short/full description, icon, feature graphic, screenshot সাজান। Play Store listing-এর জন্য <strong>privacy policy-র public URL লাগে</strong> — ads বা user data থাকলে তো বটেই — যেমন এই site-এ <a href="../apps/libravault/privacy.html">LibraVault-এর privacy policy</a> রাখা আছে।</p>
-    <h2 id="declarations-submit">ধাপ ৫: Declarations ও submit</h2>
-    <p>Data safety form, content rating, target audience, ads declaration সৎভাবে পূরণ করুন। সব check করে তারপর review-তে submit করুন — approval-এর পরই app live হবে।</p>
-    <div class="notice">এই tutorial-টা কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা <a href="../apps/">আমার apps</a> ঘুরে আসুন।</div>
+    <p>নিজের বানানো Android app Google Play Store-এ তোলা — শুনতে সহজ, কিন্তু প্রথমবার করতে গেলেই বোঝা যায় ধাপ অনেকগুলো: developer account, signing key, AAB build, store listing, privacy policy, data safety form, content rating, testing track, তারপর review। একটা ধাপ ভুল হলে হয় app reject হয়, নয়তো সপ্তাহের পর সপ্তাহ আটকে থাকে। এই guide-এ আমি পুরো পথটা শুরু থেকে শেষ পর্যন্ত সাজিয়ে দিলাম, যাতে কোনো ঘাটতি না থাকে।</p>
+    <p>এটা শুধু তত্ত্ব নয় — বাস্তব অভিজ্ঞতা থেকে লেখা। আমার নিজের app <strong>LibraVault: Books &amp; Audio</strong> এই ধাপগুলো মেনেই <strong>৩০ ডিসেম্বর ২০২৬ থেকে Google Play-তে live</strong> হয়েছে: <a href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener">Google Play-তে LibraVault দেখুন</a>। পথে যেসব জায়গায় আটকেছি, যেসব ভুল প্রায় করেই ফেলেছিলাম — সেগুলোও এই লেখায় আছে, যাতে আপনার সেই ভুলগুলো না হয়।</p>
+    <div class="notice"><strong>আগে একটা সত্যি কথা:</strong> Play Store-এ publish করা মানেই download বা আয় নিশ্চিত নয়। Approval পাওয়া Google-এর সিদ্ধান্ত, আর app live হওয়ার পর user পাওয়া আলাদা লড়াই। এই guide-এর কাজ হলো আপনাকে সঠিকভাবে, policy মেনে, reject না খেয়ে live পর্যন্ত পৌঁছে দেওয়া।</div>
+
+    <h2 id="overview">Play Store publish আসলে কী — পুরো ছবিটা</h2>
+    <p>Google Play-তে app তোলা মানে শুধু একটা file upload করা নয়। পুরো প্রক্রিয়াটা মূলত পাঁচটা অংশে ভাগ করা যায়:</p>
+    <ol>
+      <li><strong>Developer account</strong> — Google Play Console-এ আপনার পরিচয় যাচাই করা account, যেখান থেকে সব app পরিচালনা করবেন।</li>
+      <li><strong>App-এর technical প্রস্তুতি</strong> — সঠিক package name, version, target API level আর signed AAB file।</li>
+      <li><strong>Store listing</strong> — user Play Store-এ যা দেখবে: নাম, বর্ণনা, icon, screenshot, feature graphic।</li>
+      <li><strong>Policy declarations</strong> — privacy policy, data safety, content rating, target audience, ads আছে কিনা — Google-কে সৎভাবে জানানো।</li>
+      <li><strong>Release ও review</strong> — testing track হয়ে production release, Google-এর review, তারপর live।</li>
+    </ol>
+    <p>এই পাঁচটা অংশের যেকোনো একটা অসম্পূর্ণ থাকলে Play Console আপনাকে production release-এ যেতেই দেবে না, অথবা review-তে reject করে দেবে। তাই তাড়াহুড়ো না করে ধাপে ধাপে এগোনোই বুদ্ধিমানের কাজ। ভালো খবর হলো, একবার প্রথম app publish করে ফেললে পরের app বা update-এর সময় পুরো প্রক্রিয়াটা অনেক সহজ লাগে, কারণ account, keystore ব্যবস্থা আর listing-এর কাঠামো তখন তৈরি থাকে।</p>
+
+    <h2 id="requirements">শুরু করার আগে যা যা লাগবে</h2>
+    <p>Publish শুরু করার আগে নিচের জিনিসগুলো হাতে আছে কিনা দেখে নিন। এগুলো আগে থেকে তৈরি থাকলে মাঝপথে আটকাতে হবে না:</p>
+    <ul>
+      <li><strong>একটা Google account</strong> — যেটা দিয়ে developer account খুলবেন। ব্যক্তিগত Gmail ব্যবহার করা যায়, তবে app-এর কাজের জন্য আলাদা একটা account রাখলে পরিচালনা সহজ হয়। কোন account ব্যবহার করছেন সেটা মনে রাখুন, কারণ developer account অন্য account-এ সরানো ঝামেলার কাজ।</li>
+      <li><strong>পরিচয়পত্র</strong> — identity verification-এর জন্য সরকারি পরিচয়পত্র লাগতে পারে। নাম-ঠিকানা যেন document-এর সঙ্গে মেলে।</li>
+      <li><strong>Registration fee দেওয়ার উপায়</strong> — একবারের fee card দিয়ে দিতে হয়। Fee-র পরিমাণ ও payment পদ্ধতি দেশ অনুযায়ী বদলাতে পারে, তাই account খোলার সময় Play Console-এ দেখানো অঙ্কটাই যাচাই করে নিন — পুরনো blog-এর সংখ্যা বিশ্বাস করবেন না।</li>
+      <li><strong>তৈরি app</strong> — অন্তত মূল feature-গুলো কাজ করে এমন একটা build। অর্ধেক-তৈরি app review-তে পাঠালে reject হওয়ার সম্ভাবনা বেশি।</li>
+      <li><strong>App icon ও screenshot</strong> — listing-এর জন্য লাগবে। Screenshot আসল app থেকে নেওয়াই ভালো, বানানো mockup user-কে বিভ্রান্ত করে এবং policy-তেও সমস্যা হতে পারে।</li>
+      <li><strong>Privacy policy-র public URL</strong> — নিজের website বা blog-এ একটা page থাকলেই হবে, যেটা login ছাড়া সবাই খুলতে পারে।</li>
+      <li><strong>সময় ও ধৈর্য</strong> — account verification, testing আর review মিলিয়ে প্রথমবার কয়েক দিন থেকে কয়েক সপ্তাহ লাগতে পারে। শেষ মুহূর্তে তাড়াহুড়ো করবেন না।</li>
+    </ul>
+    <p>আরেকটা জিনিস: app-এ যদি অন্যের content থাকে — বই, গান, ছবি, video — তাহলে সেটা ব্যবহারের অধিকার আপনার আছে কিনা আগে নিশ্চিত হোন। Copyright নিয়ে সমস্যা হলে শুধু app নয়, পুরো developer account ঝুঁকিতে পড়তে পারে। Public domain বা open licence-এর content হলে licence-এর শর্ত মেনে চলুন এবং সম্ভব হলে app-এর ভেতরেই উৎস উল্লেখ করুন।</p>
+
+    <h2 id="play-console-account">ধাপ ১: Play Console developer account</h2>
+    <p>Google Play Console হলো developer-দের dashboard। এখান থেকেই app তৈরি, release, listing, পরিসংখ্যান — সব পরিচালনা হয়। Account খোলার সময় প্রথম সিদ্ধান্ত হলো account-এর ধরন:</p>
+    <ul>
+      <li><strong>Personal account</strong> — একক developer-এর জন্য। বেশিরভাগ নতুন developer এটাই নেয়। তবে নতুন personal account-এর ক্ষেত্রে production release-এর আগে closed testing-এর শর্ত থাকে (নিচে testing ধাপে বিস্তারিত আছে)।</li>
+      <li><strong>Organization account</strong> — company বা প্রতিষ্ঠানের জন্য। এতে প্রতিষ্ঠানের তথ্য ও যাচাই বেশি লাগে, তবে closed testing-এর বাধ্যতামূলক শর্ত সাধারণত থাকে না।</li>
+    </ul>
+    <p>Account খোলার ধাপগুলো মোটামুটি এমন: Play Console-এ sign up, account type বাছাই, developer নাম (Play Store-এ user এই নামটাই দেখবে — ভেবেচিন্তে দিন), যোগাযোগের email ও phone, একবারের registration fee payment, তারপর identity verification। Verification-এ পরিচয়পত্রের ছবি দিতে হতে পারে এবং এতে কয়েক দিন লাগতে পারে। তথ্য ভুল দিলে বা document-এর সঙ্গে না মিললে verification আটকে যাবে, তাই ধীরে-সুস্থে সঠিক তথ্য দিন।</p>
+    <p>একটা গুরুত্বপূর্ণ সতর্কতা: <strong>একজন developer-এর একাধিক account খোলা বা বন্ধ হয়ে যাওয়া account-এর বদলে নতুন account খোলা Google-এর policy-র বিরুদ্ধে</strong> এবং ধরা পড়লে সব account বন্ধ হতে পারে। তাই একটা account-ই যত্নে রাখুন, policy মেনে চলুন। Account-এর email-এ Google-এর গুরুত্বপূর্ণ notice আসে — সেই inbox নিয়মিত দেখুন, policy পরিবর্তনের email উপেক্ষা করলে পরে app সরিয়ে দেওয়া হতে পারে।</p>
+    <div class="notice"><strong>টিপস:</strong> Developer নাম হিসেবে নিজের নাম বা brand নাম ব্যবহার করুন, যেটা দীর্ঘদিন ব্যবহার করবেন। পরে নাম বদলানো গেলেও user-দের কাছে পরিচিতি নষ্ট হয়।</div>
+
+    <h2 id="app-preparation">ধাপ ২: App-এর technical প্রস্তুতি</h2>
+    <p>Console-এ app তৈরি করার আগেই app-এর ভেতরের কয়েকটা জিনিস ঠিক করে নিন। এগুলো পরে বদলানো কঠিন বা অসম্ভব:</p>
+    <h3>Package name (application ID)</h3>
+    <p>প্রতিটা app-এর একটা অনন্য package name থাকে, যেমন <code>com.example.myapp</code>। <strong>একবার publish হয়ে গেলে package name আর বদলানো যায় না</strong> — বদলাতে চাইলে সম্পূর্ণ নতুন app হিসেবে আবার শুরু করতে হবে, পুরনো user ও review হারাবেন। তাই নিজের domain বা brand উল্টো করে লিখে অর্থবহ নাম দিন, যেমন <code>com.yourbrand.appname</code>। অন্যের brand নাম package-এ ব্যবহার করবেন না।</p>
+    <h3>Version code ও version name</h3>
+    <p><strong>Version name</strong> হলো user যা দেখে, যেমন <code>1.0</code> বা <code>1.2.3</code>। <strong>Version code</strong> হলো ভেতরের সংখ্যা, যেমন <code>1</code>, <code>2</code>, <code>3</code> — প্রতিটা নতুন upload-এ এই সংখ্যা আগের চেয়ে বড় হতেই হবে, নইলে Play Console file গ্রহণ করবে না। প্রথম release-এ version code <code>1</code> আর version name <code>1.0</code> রাখাই স্বাভাবিক।</p>
+    <h3>Target API level</h3>
+    <p>Google প্রতি বছর নতুন Android version-এর সঙ্গে target API level-এর ন্যূনতম শর্ত বাড়ায়। আপনার app যদি পুরনো API level target করে, তাহলে নতুন app publish বা update আটকে যেতে পারে। Build করার সময় Play Console-এর বর্তমান শর্ত দেখে সেই অনুযায়ী target SDK সেট করুন। এই শর্ত সময়ে সময়ে বদলায়, তাই পুরনো tutorial-এর সংখ্যা না ধরে Console-এর notice দেখুন।</p>
+    <h3>Permission ও feature যাচাই</h3>
+    <p>App যেসব permission চায় — camera, location, contacts, storage — প্রতিটার পেছনে সত্যিকারের প্রয়োজন থাকতে হবে। অপ্রয়োজনীয় বা সংবেদনশীল permission থাকলে review-তে প্রশ্ন উঠবে এবং declaration লাগতে পারে। Publish-এর আগে নিজে app-টা নতুন করে install করে প্রতিটা screen, প্রতিটা button পরীক্ষা করুন: crash হয় কিনা, ভাঙা link বা ফাঁকা page আছে কিনা, login লাগলে test account কাজ করে কিনা। Reviewer যা দেখবে, user-ও তাই দেখবে।</p>
+    <p>App-এর আকারের দিকেও নজর দিন। অপ্রয়োজনীয় বড় file, অব্যবহৃত library বাদ দিলে download সহজ হয়। আর app-এ ads থাকলে সেটা শুরুতেই ঠিক করে রাখুন, কারণ listing ও declaration-এ তা জানাতে হবে।</p>
+
+    <h2 id="upload-keystore">ধাপ ৩: Signing key ও upload keystore</h2>
+    <p>Play Store-এ ওঠা প্রতিটা app-কে digitally sign করতে হয়। এই signature-ই প্রমাণ করে update-টা সত্যিই আপনার কাছ থেকে এসেছে। বর্তমানে Google <strong>Play App Signing</strong> ব্যবস্থা ব্যবহার করে: আসল app signing key Google-এর কাছে সুরক্ষিত থাকে, আর আপনি build sign করেন একটা <strong>upload key</strong> দিয়ে। Upload করা file-এর signature মিললেই Google সেটা গ্রহণ করে।</p>
+    <p>Upload keystore বানানোর সাধারণ উপায় হলো Android Studio থেকে <em>Generate Signed Bundle</em> করার সময় নতুন keystore তৈরি করা, অথবা command line-এ <code>keytool</code> ব্যবহার করা। Keystore বানানোর সময় alias (সাধারণত <code>upload</code>), keystore password ও key password দিতে হয়। এই তথ্যগুলো লিখে রাখুন।</p>
+    <div class="notice"><strong>সবচেয়ে গুরুত্বপূর্ণ সতর্কতা:</strong> Keystore file আর তার password হারালে আপনি নিজের app-এ update দিতে পারবেন না। Play App Signing থাকলে upload key reset-এর আবেদন করা যায়, তবে সেটা সময়সাপেক্ষ এবং ঝামেলার। তাই keystore file-এর অন্তত দুই জায়গায় backup রাখুন — যেমন নিজের computer ও private cloud folder — এবং password আলাদা নিরাপদ জায়গায় রাখুন। Keystore কখনো public GitHub repo-তে তুলবেন না, কারো সঙ্গে share করবেন না।</div>
+    <p>যদি GitHub Actions বা অন্য CI দিয়ে build করেন, তাহলে keystore ও password <strong>Secrets</strong>-এ রাখুন, code-এর ভেতরে কখনো লিখবেন না। Code public হয়ে গেলে বা ফাঁস হলে অন্য কেউ আপনার নামে ভুয়া update বানাতে পারবে। একইভাবে API key বা অন্য গোপন তথ্যও code-এ সরাসরি রাখা উচিত নয়।</p>
+
+    <h2 id="signed-aab">ধাপ ৪: Signed AAB build করা</h2>
+    <p>Play Store এখন APK নয়, <strong>AAB (Android App Bundle)</strong> format নেয়। AAB থেকে Google প্রতিটা device-এর জন্য উপযুক্ত ছোট আকারের APK তৈরি করে দেয়, ফলে user-এর download কম লাগে। Android Studio থেকে <em>Build → Generate Signed App Bundle</em> বেছে upload keystore দিয়ে sign করলেই release AAB তৈরি। অন্য framework (Flutter, React Native, Kotlin Multiplatform ইত্যাদি) হলেও শেষ ফল একই: signed release AAB।</p>
+    <p>Build করার সময় যেগুলো যাচাই করবেন:</p>
+    <ul>
+      <li>Build type <strong>release</strong> কিনা — debug build Play Store নেবে না।</li>
+      <li>Version code আগের upload-এর চেয়ে বড় কিনা।</li>
+      <li>Target API level বর্তমান শর্ত অনুযায়ী কিনা।</li>
+      <li>App-এর ভেতরে test বা demo data, অর্ধেক তৈরি feature, ভাঙা screen আছে কিনা।</li>
+      <li>Release build নিজের phone-এ install করে চালিয়ে দেখা — debug build-এ চললেও release build-এ code shrinking-এর কারণে মাঝে মাঝে সমস্যা দেখা দেয়।</li>
+    </ul>
+    <p>প্রথমবার AAB upload করার সময় Play Console app signing-এর সম্মতি চাইবে। সেটা মেনে নিলে Google আপনার app signing key পরিচালনা করবে। এরপর থেকে প্রতিটা update একই upload key দিয়ে sign করে তুলতে হবে।</p>
+
+    <h2 id="testing-tracks">ধাপ ৫: Testing track — internal, closed, open</h2>
+    <p>সরাসরি production-এ না গিয়ে আগে testing track-এ app পরীক্ষা করা যায়। Play Console-এ তিন ধরনের testing আছে:</p>
+    <ul>
+      <li><strong>Internal testing</strong> — নিজের দলের অল্প কয়েকজন tester-এর জন্য। দ্রুত upload হয়, নিজে ও পরিচিতদের দিয়ে যাচাই করার জন্য সেরা।</li>
+      <li><strong>Closed testing</strong> — নির্দিষ্ট email তালিকার tester-দের জন্য। নতুন personal account-এর ক্ষেত্রে production-এর আগে সাধারণত <strong>কমপক্ষে ১২ জন tester নিয়ে টানা ১৪ দিন closed test</strong> চালানোর শর্ত থাকে। Tester-দের সত্যিই app install করে ব্যবহার করতে হবে — শুধু নাম যোগ করলেই হবে না। এই শর্ত account-এর ধরন ও বয়স অনুযায়ী বদলাতে পারে, তাই নিজের Console-এ দেখানো শর্তটাই চূড়ান্ত ধরে নিন।</li>
+      <li><strong>Open testing</strong> — যে কেউ link থেকে যোগ দিয়ে beta version পরীক্ষা করতে পারে। বড় পরিসরে feedback নেওয়ার জন্য ভালো।</li>
+    </ul>
+    <p>Closed testing-এর শর্ত থাকলে সেটাকে বোঝা না ভেবে সুযোগ হিসেবে নিন: আসল user-দের হাতে app গেলে crash, ভুল বোঝাবুঝি, ধীরগতি — এসব production-এর আগেই ধরা পড়ে। Tester-দের feedback চান, সমস্যা ঠিক করুন, তারপর production access-এর জন্য আবেদন করুন। আবেদনের সময় Google জানতে চাইতে পারে testing থেকে কী শিখলেন ও কী বদলালেন — সৎভাবে উত্তর দিন।</p>
+    <div class="notice"><strong>টিপস:</strong> Tester জোগাড় করতে বন্ধু, সহকর্মী, নিজের community বা social media-র পরিচিতদের বলুন। ভুয়া tester বা একই ব্যক্তির অনেক account ব্যবহার করলে Google ধরে ফেলতে পারে এবং account ঝুঁকিতে পড়বে।</div>
+
+    <h2 id="store-listing">ধাপ ৬: Store listing সাজানো</h2>
+    <p>Store listing হলো Play Store-এ আপনার app-এর দোকানঘর। User এখান থেকেই সিদ্ধান্ত নেয় download করবে কিনা। প্রতিটা অংশ যত্নে সাজান:</p>
+    <h3>App-এর নাম (title)</h3>
+    <p>নাম ছোট, স্পষ্ট ও মনে রাখার মতো রাখুন। নামের মধ্যে অপ্রয়োজনীয় keyword ঠেসে দেওয়া বা অন্যের brand নাম ব্যবহার করা policy-র বিরুদ্ধে এবং reject হতে পারে। যেমন LibraVault-এর নাম রাখা হয়েছে “LibraVault: Books &amp; Audio” — brand-এর সঙ্গে app কী করে সেটাও বোঝা যায়।</p>
+    <h3>Short description ও full description</h3>
+    <p>Short description এক-দুই লাইনে app-এর মূল উপকারিতা বলবে — এটাই search result ও listing-এর উপরে দেখা যায়। Full description-এ বিস্তারিত লিখুন: app কী করে, কার জন্য, প্রধান feature-গুলো, কীভাবে ব্যবহার করতে হয়, content কোথা থেকে আসে, ads বা কেনাকাটা আছে কিনা। মিথ্যা দাবি, অন্য app-এর নাম ধরে তুলনা, বা “সেরা app” জাতীয় প্রমাণহীন কথা এড়িয়ে চলুন। নিচে template অংশে দুটোরই কাঠামো দেওয়া আছে।</p>
+    <h3>Icon, feature graphic ও screenshot</h3>
+    <ul>
+      <li><strong>App icon</strong> — 512×512 pixel-এর পরিষ্কার icon। ছোট আকারেও যেন চেনা যায়, ভেতরে ছোট লেখা রাখবেন না।</li>
+      <li><strong>Feature graphic</strong> — 1024×500 pixel-এর banner, listing-এর উপরে দেখায়। App-এর মূল ভাবটা এক নজরে বোঝানো উচিত।</li>
+      <li><strong>Screenshot</strong> — phone-এর জন্য অন্তত কয়েকটা আসল screenshot দিন। প্রথম screenshot-টাই সবচেয়ে গুরুত্বপূর্ণ, কারণ সেটাই আগে চোখে পড়ে। Screenshot-এ app-এর আসল screen দেখান; অতিরঞ্জিত লেখা বা app-এ নেই এমন feature দেখালে user বিভ্রান্ত হবে এবং policy সমস্যা হতে পারে।</li>
+    </ul>
+    <p>Listing-এর ভাষা আপনার user অনুযায়ী বাছুন। Bengali user-দের জন্য Bengali description, আন্তর্জাতিক user চাইলে English — চাইলে একাধিক ভাষার listing-ও দেওয়া যায়। Category সঠিকভাবে বাছুন (যেমন বইয়ের app হলে Books &amp; Reference), যোগাযোগের email দিন যেখানে user সত্যিই উত্তর পাবে।</p>
+
+    <h2 id="privacy-data-safety">ধাপ ৭: Privacy policy ও data safety</h2>
+    <p>প্রায় সব app-এর জন্যই <strong>privacy policy-র public URL</strong> লাগে — বিশেষ করে app-এ ads, login, analytics বা যেকোনো user data সংগ্রহ থাকলে তো বটেই। Privacy policy হলো একটা সহজ ভাষার page যেখানে লেখা থাকে: app কী তথ্য সংগ্রহ করে, কেন করে, কার সঙ্গে share করে, user কীভাবে তথ্য মুছতে বা যোগাযোগ করতে পারে। নিজের website-এ এই page রাখুন, যেমন এই site-এ <a href="../apps/libravault/privacy.html">LibraVault-এর privacy policy</a> রাখা আছে। URL-টা যেন login ছাড়া খোলে এবং সবসময় চালু থাকে।</p>
+    <p>এরপর আসে <strong>Data safety form</strong>। এখানে Google-কে জানাতে হয় app কী ধরনের data সংগ্রহ বা share করে — যেমন email, device ID, crash log, ads-এর জন্য ব্যবহৃত identifier ইত্যাদি। App নিজে data না নিলেও ভেতরে থাকা ads বা analytics SDK data নিতে পারে, সেটাও ঘোষণা করতে হয়। তাই কোন SDK কী data নেয় সেটা জেনে form পূরণ করুন।</p>
+    <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> Data safety form-এ ভুল বা অসম্পূর্ণ তথ্য দেওয়া reject ও পরে app সরিয়ে দেওয়ার বড় কারণ। “আমার app কোনো data নেয় না” লিখে ভেতরে ads SDK রাখলে সেটা মিথ্যা ঘোষণা হবে। সন্দেহ থাকলে SDK-র documentation দেখে নিন।</div>
+    <p>App-এ account তৈরি থাকলে user যেন account ও data মুছতে পারে সেই ব্যবস্থা ও তার তথ্যও লাগতে পারে। শিশুদের data, location, health বা আর্থিক তথ্যের মতো সংবেদনশীল ক্ষেত্রে নিয়ম আরও কঠোর — এসব থাকলে সংশ্লিষ্ট policy ভালো করে পড়ে তবেই এগোন।</p>
+
+    <h2 id="declarations">ধাপ ৮: বাকি declarations — rating, audience, ads, app access</h2>
+    <p>Production release-এর আগে Play Console আরও কয়েকটা ঘোষণা চায়। প্রতিটা সৎভাবে পূরণ করুন:</p>
+    <ul>
+      <li><strong>Content rating questionnaire</strong> — app-এ সহিংসতা, প্রাপ্তবয়স্ক content, জুয়া, মাদক ইত্যাদি আছে কিনা প্রশ্নের উত্তর দিলে বয়স-রেটিং তৈরি হয়। ভুল উত্তর দিলে পরে রেটিং বদলে যেতে পারে বা app সরতে পারে।</li>
+      <li><strong>Target audience</strong> — app কোন বয়সের user-দের জন্য। শিশুদের জন্য হলে অতিরিক্ত কঠোর নিয়ম (ads, data সংগ্রহ) মানতে হয়। শিশুদের জন্য না হলে সেটা স্পষ্টভাবে জানান।</li>
+      <li><strong>Ads declaration</strong> — app-এ ads আছে কিনা। Ads থাকলে “Contains ads” চিহ্ন listing-এ দেখাবে। Ads থাকা সত্ত্বেও “নেই” বললে policy ভঙ্গ হবে।</li>
+      <li><strong>App access</strong> — app-এর সব অংশ reviewer যেন দেখতে পারে। Login লাগলে test username-password দিন, বিশেষ শর্ত থাকলে নির্দেশনা লিখে দিন। Reviewer ঢুকতেই না পারলে reject প্রায় নিশ্চিত।</li>
+      <li><strong>অন্যান্য ঘোষণা</strong> — app-এর ধরন অনুযায়ী news, health, financial feature, সরকারি app ইত্যাদির আলাদা ঘোষণা লাগতে পারে। Console যেগুলো চাইবে সেগুলো একে একে শেষ করুন।</li>
+    </ul>
+    <p>এই declaration-গুলো একবারের কাজ নয়। পরে app-এ নতুন feature, নতুন SDK বা ads যোগ হলে সংশ্লিষ্ট ঘোষণা update করতে হয়। Update-এর সময় এই অংশগুলো আবার দেখে নেওয়ার অভ্যাস করুন।</p>
+
+    <h2 id="release-rollout">ধাপ ৯: Production release ও staged rollout</h2>
+    <p>সব প্রস্তুতি শেষ হলে production track-এ release তৈরি করুন: AAB upload, release name, আর <strong>release notes</strong> — এই version-এ কী নতুন বা কী ঠিক হলো, user-এর ভাষায় সংক্ষেপে লিখুন। প্রথম release-এ যেমন “প্রথম সংস্করণ” জাতীয় সহজ নোটই যথেষ্ট।</p>
+    <p>Release দেওয়ার সময় <strong>staged rollout</strong> বেছে নেওয়া যায় — অর্থাৎ প্রথমে অল্প শতাংশ user-এর কাছে update পৌঁছাবে, সমস্যা না থাকলে ধীরে ধীরে বাড়াবেন। বড় update-এর ক্ষেত্রে এটা খুব কাজের, কারণ গুরুতর bug থাকলে সব user একসঙ্গে ক্ষতিগ্রস্ত হয় না। প্রথম release সাধারণত সবার কাছেই যায়, তবে পরের update-গুলোতে staged rollout ব্যবহারের অভ্যাস করুন।</p>
+    <p>কোন কোন দেশে app available থাকবে সেটাও বেছে নেওয়া যায়। বিশেষ কারণ না থাকলে সব দেশে ছেড়ে দেওয়াই ভালো, তবে content বা আইনি কারণে সীমাবদ্ধতা থাকলে সেই অনুযায়ী বাছুন। দাম ঠিক করার ক্ষেত্রে: free app পরে paid করা যায় না, তাই শুরুতেই ভেবে সিদ্ধান্ত নিন। App-এর ভেতরে কেনাকাটা (in-app purchase) বা subscription থাকলে তার আলাদা সেটআপ ও policy আছে।</p>
+
+    <h2 id="review">ধাপ ১০: Review — Google কী দেখে, কতদিন লাগে</h2>
+    <p>Submit করার পর app Google-এর review-তে যায়। Reviewer মূলত দেখে: app চালু হয় কিনা, বর্ণনার সঙ্গে আসল feature মেলে কিনা, policy ভঙ্গ হচ্ছে কিনা, declaration-গুলো সত্য কিনা, privacy policy ঠিক আছে কিনা, আর user-কে বিভ্রান্ত করা হচ্ছে কিনা। স্বয়ংক্রিয় পরীক্ষার পাশাপাশি মানুষও দেখতে পারে।</p>
+    <p>Review-তে কতদিন লাগবে তার নির্দিষ্ট নিশ্চয়তা কেউ দিতে পারে না। নতুন account, প্রথম app বা সংবেদনশীল category হলে বেশি সময় লাগতে পারে — কয়েক দিন থেকে কয়েক সপ্তাহ পর্যন্ত। এই সময়ে বারবার নতুন version upload করলে review আবার শুরু থেকে হতে পারে, তাই ধৈর্য ধরে অপেক্ষা করুন। Console-এ status দেখা যাবে: in review, approved, rejected ইত্যাদি।</p>
+    <p>Approved হলে app Play Store-এ live হবে, তবে সব দেশে ও search-এ দেখা যেতে কিছুটা সময় লাগতে পারে। Live হওয়ার পর নিজে Play Store থেকে app-টা install করে পুরো পথটা পরীক্ষা করুন — listing, screenshot, download, প্রথম চালু হওয়া — সব ঠিক আছে কিনা।</p>
+
+    <h2 id="rejection-reasons">সাধারণ rejection-এর কারণ ও সমাধান</h2>
+    <p>প্রথমবার reject খাওয়া অস্বাভাবিক নয়। Reject হলে Console-এ ও email-এ কারণ জানানো হয়। রাগ না করে কারণটা পড়ুন, ঠিক করুন, তারপর আবার submit করুন। সবচেয়ে সাধারণ কারণগুলো:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>সমস্যা</th><th>সম্ভাব্য কারণ</th><th>সমাধান</th></tr></thead>
+      <tbody>
+        <tr><td>Privacy policy সমস্যা</td><td>URL খোলে না, login লাগে, বা app-এর data সংগ্রহের কথা policy-তে নেই</td><td>Public URL ঠিক করুন, policy-তে আসল data-র কথা স্পষ্ট লিখুন</td></tr>
+        <tr><td>Data safety অমিল</td><td>Form-এ “data নেয় না” বলা হলেও ads/analytics SDK data নিচ্ছে</td><td>SDK অনুযায়ী form সঠিকভাবে পূরণ করুন</td></tr>
+        <tr><td>Reviewer ঢুকতে পারেনি</td><td>Login লাগে কিন্তু test account দেওয়া হয়নি, বা test account কাজ করে না</td><td>App access অংশে কাজ করা test credential দিন</td></tr>
+        <tr><td>বর্ণনার সঙ্গে app মেলে না</td><td>Listing-এ এমন feature-এর কথা আছে যা app-এ নেই</td><td>বর্ণনা ও screenshot আসল app অনুযায়ী ঠিক করুন</td></tr>
+        <tr><td>Copyright / অন্যের content</td><td>অন্যের বই, গান, ছবি, brand নাম অনুমতি ছাড়া ব্যবহার</td><td>অধিকার আছে এমন content ব্যবহার করুন, প্রয়োজনে প্রমাণ রাখুন</td></tr>
+        <tr><td>অপ্রয়োজনীয় permission</td><td>কাজের সঙ্গে সম্পর্কহীন সংবেদনশীল permission চাওয়া</td><td>Permission বাদ দিন বা প্রয়োজন স্পষ্টভাবে ঘোষণা করুন</td></tr>
+        <tr><td>App crash / অসম্পূর্ণ</td><td>চালু হলেই বন্ধ হয়ে যায়, ভাঙা screen, ফাঁকা page</td><td>নিজে পরীক্ষা করে ঠিক করে নতুন version code দিয়ে upload করুন</td></tr>
+        <tr><td>Ads ঘোষণা ভুল</td><td>Ads আছে কিন্তু declaration-এ “নেই” বলা</td><td>সঠিকভাবে ads আছে বলে ঘোষণা করুন</td></tr>
+        <tr><td>Target audience / rating ভুল</td><td>শিশুদের উপযোগী নয় এমন content-এ ভুল বয়স ঘোষণা</td><td>Questionnaire সৎভাবে আবার পূরণ করুন</td></tr>
+      </tbody>
+    </table></div>
+    <p>বারবার একই ভুলে reject হলে account-এর উপর খারাপ প্রভাব পড়তে পারে। তাই প্রতিটা rejection থেকে শিখুন এবং submit-এর আগে পুরো checklist মিলিয়ে নিন। সিদ্ধান্ত ভুল মনে হলে Console থেকে appeal করার সুযোগ থাকে — শান্তভাবে, প্রমাণসহ নিজের অবস্থান ব্যাখ্যা করুন।</p>
+
+    <h2 id="templates">Copy-paste template: description-এর কাঠামো</h2>
+    <p>Listing লিখতে বসে কোথা থেকে শুরু করবেন বুঝতে না পারলে নিচের কাঠামো দুটো ব্যবহার করুন। নিজের app অনুযায়ী লেখা বদলে নিন — হুবহু অন্যের লেখা বসাবেন না।</p>
+    <h3>Short description template</h3>
+    <pre><code>[App-এর নাম] দিয়ে [মূল কাজ] করুন সহজে।
+[সবচেয়ে বড় সুবিধা এক লাইনে] — [কার জন্য উপযোগী]।</code></pre>
+    <p>উদাহরণ: “LibraVault দিয়ে বিনামূল্যে classic বই পড়ুন, audiobook শুনুন আর পুরনো সিনেমা দেখুন — সব এক জায়গায়, account ছাড়াই।”</p>
+    <h3>Full description template</h3>
+    <pre><code>[এক-দুই লাইনে app কী করে এবং কেন দরকার]
+
+যা যা করতে পারবেন:
+• [প্রধান feature ১]
+• [প্রধান feature ২]
+• [প্রধান feature ৩]
+• [প্রধান feature ৪]
+
+কার জন্য:
+[কোন ধরনের user-এর কাজে লাগবে]
+
+কীভাবে শুরু করবেন:
+১. [প্রথম ধাপ]
+২. [দ্বিতীয় ধাপ]
+৩. [তৃতীয় ধাপ]
+
+স্বচ্ছতা:
+• [Content কোথা থেকে আসে / licence-এর কথা]
+• [Ads বা কেনাকাটা আছে কিনা]
+• [Account লাগে কিনা]
+
+মতামত বা সমস্যা থাকলে [যোগাযোগের email]-এ লিখুন।
+আপনার review আমাদের উন্নতিতে সাহায্য করে।</code></pre>
+    <h3>Release notes template</h3>
+    <pre><code>এই update-এ যা নতুন:
+• [নতুন feature]
+• [উন্নতি]
+• [bug fix]
+ব্যবহারের জন্য ধন্যবাদ!</code></pre>
+    <p>Description-এ keyword স্বাভাবিকভাবে রাখুন — user যেসব শব্দ দিয়ে search করতে পারে। কিন্তু একই শব্দ বারবার ঠেসে দেওয়া (keyword stuffing) policy-র বিরুদ্ধে এবং দেখতেও খারাপ। মানুষের জন্য লিখুন, search engine এমনিতেই বুঝবে।</p>
+
+    <h2 id="post-publish">Publish-এর পর: update ও যত্ন</h2>
+    <p>App live হওয়া শেষ নয়, শুরু। এরপরের কাজগুলো নিয়মিত করতে হবে:</p>
+    <ul>
+      <li><strong>Update দেওয়া</strong> — bug fix বা নতুন feature এলে version code বাড়িয়ে নতুন AAB upload করুন, release notes লিখুন, staged rollout ব্যবহার করুন। প্রতিটা update-ও review-এর মধ্য দিয়ে যায়।</li>
+      <li><strong>Crash ও feedback দেখা</strong> — Console-এর Android vitals অংশে crash ও খারাপ অভিজ্ঞতার তথ্য পাওয়া যায়। User review-এর উত্তর দিন, বিশেষ করে সমস্যার কথা বললে।</li>
+      <li><strong>Policy notice পড়া</strong> — Google মাঝে মাঝে নতুন নিয়ম আনে, যেমন target API level বাড়ানো বা নতুন declaration। Email ও Console notice উপেক্ষা করলে নির্দিষ্ট তারিখের পর app update বা এমনকি listing বন্ধ হয়ে যেতে পারে।</li>
+      <li><strong>Listing উন্নত করা</strong> — screenshot, description, icon সময়ে সময়ে ভালো করুন। কোন লেখা বা ছবি বেশি download আনে তা পরীক্ষা করে দেখা যায়।</li>
+      <li><strong>Keystore ও account সুরক্ষা</strong> — backup ঠিক আছে কিনা মাঝে মাঝে যাচাই করুন, account-এ শক্তিশালী password ও two-step verification চালু রাখুন।</li>
+    </ul>
+    <p>আরেকটা বাস্তব কথা: প্রথম দিকে download কম হওয়া স্বাভাবিক। নিজের website, social media, tutorial video — যেখানে আপনার audience আছে সেখানে app-এর কথা জানান। ভালো app আর ধারাবাহিক যত্নই দীর্ঘমেয়াদে user আনে; ভুয়া download বা ভুয়া review কেনা policy-র বিরুদ্ধে এবং account হারানোর ঝুঁকি আছে।</p>
+
+    <h2 id="faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</h2>
+    <h3>১. Play Store-এ app তুলতে মোট কত খরচ?</h3>
+    <p>Developer account-এর একবারের registration fee-ই মূল খরচ। Fee-র অঙ্ক দেশ অনুযায়ী বদলাতে পারে, তাই sign up-এর সময় Console-এ দেখানো অঙ্ক যাচাই করুন। এর বাইরে website/privacy policy hosting-এর মতো নিজের খরচ থাকতে পারে। App বিক্রি বা in-app purchase থেকে আয় হলে Google service fee কাটে — হার ও শর্ত Console-এর বর্তমান নিয়মে দেখে নিন।</p>
+    <h3>২. Personal নাকি organization account নেব?</h3>
+    <p>একা কাজ করলে personal account-ই স্বাভাবিক, তবে নতুন personal account-এ closed testing-এর শর্ত থাকতে পারে। নিবন্ধিত company থাকলে organization account ভাবা যায়। ভুল তথ্য দিয়ে organization account খুলবেন না — যাচাইয়ে আটকে যাবে।</p>
+    <h3>৩. Closed testing-এ ১২ জন tester না পেলে কী হবে?</h3>
+    <p>শর্ত প্রযোজ্য হলে tester ছাড়া production access পাবেন না। পরিচিত, সহকর্মী, community থেকে আসল tester জোগাড় করুন এবং তাদের সত্যিই app ব্যবহার করতে বলুন। ভুয়া tester ব্যবহার করা ঝুঁকিপূর্ণ।</p>
+    <h3>৪. Keystore হারিয়ে ফেললে কী করব?</h3>
+    <p>Play App Signing চালু থাকলে Console থেকে upload key reset-এর আবেদন করা যায়। তবে সময় লাগে, তাই আগেই backup রাখা সবচেয়ে ভালো। App signing key নিজে পরিচালনা করলে সেটা হারানো আরও গুরুতর — সেক্ষেত্রে update দেওয়া প্রায় অসম্ভব হয়ে যেতে পারে।</p>
+    <h3>৫. Review-তে কতদিন লাগবে?</h3>
+    <p>নির্দিষ্ট করে বলা যায় না। কয়েক দিন থেকে কয়েক সপ্তাহ পর্যন্ত লাগতে পারে, বিশেষ করে নতুন account বা প্রথম app হলে। এই সময়ে ধৈর্য ধরুন, অযথা বারবার upload করবেন না।</p>
+    <h3>৬. App reject হলে কি account বন্ধ হয়ে যাবে?</h3>
+    <p>একবার reject হলেই account বন্ধ হয় না। কারণ ঠিক করে আবার submit করা যায়। তবে বারবার policy ভঙ্গ করলে সতর্কবার্তা, app সরানো, এমনকি account termination পর্যন্ত হতে পারে। তাই প্রতিটা rejection গুরুত্ব দিয়ে ঠিক করুন।</p>
+    <h3>৭. Privacy policy কোথায় রাখব?</h3>
+    <p>নিজের website বা blog-এর একটা public page-এ। URL যেন সবসময় খোলে এবং login না লাগে। Free page ব্যবহার করলে সেটা হঠাৎ বন্ধ হয়ে গেলে listing সমস্যায় পড়বে, তাই নিজের নিয়ন্ত্রণে থাকা জায়গা ভালো।</p>
+    <h3>৮. App-এ ads থাকলে কী কী জানাতে হবে?</h3>
+    <p>Ads declaration-এ “ads আছে” বলতে হবে, data safety form-এ ads SDK যে data নেয় তা ঘোষণা করতে হবে, আর privacy policy-তেও ads-এর কথা থাকতে হবে। তিন জায়গায় তথ্য যেন একই থাকে।</p>
+    <h3>৯. পরে app-এর নাম বা icon বদলানো যায়?</h3>
+    <p>হ্যাঁ, listing-এর নাম, icon, screenshot, description পরে বদলানো যায়, review-এর পর তা live হয়। কিন্তু package name বদলানো যায় না।</p>
+    <h3>১০. Update দিতে কি আবার পুরো প্রক্রিয়া করতে হয়?</h3>
+    <p>না। Account, listing, declaration তৈরি থাকলে update মানে শুধু version code বাড়িয়ে নতুন AAB upload, release notes, আর review। তবে নতুন feature-এর কারণে data বা permission বদলালে সংশ্লিষ্ট declaration update করতে হয়।</p>
+
+    <h2 id="checklist">শেষ checklist</h2>
+    <p>Submit চাপার আগে এই তালিকা মিলিয়ে নিন:</p>
+    <ul class="checklist">
+      <li>Developer account verified, developer নাম ঠিক আছে</li>
+      <li>Package name চূড়ান্ত — পরে বদলানো যাবে না জেনেই ঠিক করা</li>
+      <li>Version code ও version name ঠিক, target API level বর্তমান শর্ত অনুযায়ী</li>
+      <li>Upload keystore তৈরি এবং অন্তত দুই জায়গায় backup</li>
+      <li>Signed release AAB নিজের phone-এ install করে পরীক্ষা করা</li>
+      <li>Testing track-এর শর্ত (প্রযোজ্য হলে closed test) পূরণ</li>
+      <li>Title, short ও full description সৎ ও সম্পূর্ণ</li>
+      <li>Icon 512×512, feature graphic 1024×500, আসল screenshot দেওয়া</li>
+      <li>Privacy policy public URL খুলছে, app-এর data-র কথা লেখা আছে</li>
+      <li>Data safety form SDK অনুযায়ী সঠিকভাবে পূরণ</li>
+      <li>Content rating, target audience, ads declaration সৎভাবে দেওয়া</li>
+      <li>Login লাগলে reviewer-এর জন্য কাজ করা test account দেওয়া</li>
+      <li>Release notes লেখা, rollout পরিকল্পনা ঠিক করা</li>
+      <li>সবকিছু আবার একবার পড়ে তারপর submit</li>
+    </ul>
+    <p>এই checklist-এর প্রতিটা ঘরে টিক পড়লে আপনি publish-এর জন্য তৈরি। তাড়াহুড়ো না করে, সৎভাবে সব ঘোষণা দিয়ে এগোলেই reject-এর সম্ভাবনা সবচেয়ে কম থাকে। শুভকামনা — আপনার app-ও Play Store-এ live হোক।</p>
+
+    <h2 data-toc-ignore>আরও tutorial</h2>
+    <div class="related-grid">
+      <a class="related-card" href="google-flow-bengali-talking-video.html"><strong>Google Flow দিয়ে Bengali Talking Video বানানো</strong><span>Dialogue prompt-এ Bengali lip-sync video — সম্পূর্ণ guide।</span></a>
+      <a class="related-card" href="remove-bg-photopea-thumbnail.html"><strong>remove.bg ও Photopea দিয়ে thumbnail বানানো</strong><span>Background remove থেকে export পর্যন্ত ধাপে ধাপে।</span></a>
+    </div>
+    <div class="notice">এই guide কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা আমার তৈরি app <a href="../apps/libravault/">LibraVault-এর page</a> ঘুরে আসুন — সেখান থেকে Google Play-তেও যেতে পারবেন।</div>
   </article>
   </div>
 </main>
