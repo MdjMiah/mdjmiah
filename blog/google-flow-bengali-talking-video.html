@@ -3,18 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Flow দিয়ে Bengali talking video বানানো — MdjMiah</title>
-<meta name="description" content="Flow-তে dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video তৈরির সম্পূর্ণ পদ্ধতি — আলাদা voiceover লাগবে না।">
+<title>Google Flow দিয়ে Bengali Talking Video বানানো — সম্পূর্ণ গাইড | MdjMiah</title>
+<meta name="description" content="Google Flow (Veo) দিয়ে dialogue prompt-এ সরাসরি Bengali lip-sync talking video বানানোর সম্পূর্ণ ধাপে ধাপে গাইড — script, character image, copy-paste prompt, editing, thumbnail ও upload checklist সহ।">
 <link rel="canonical" href="https://mdjmiah.pages.dev/blog/google-flow-bengali-talking-video.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MdjMiah">
-<meta property="og:title" content="Google Flow দিয়ে Bengali talking video বানানো">
-<meta property="og:description" content="Flow-তে dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video তৈরির সম্পূর্ণ পদ্ধতি — আলাদা voiceover লাগবে না।">
+<meta property="og:title" content="Google Flow দিয়ে Bengali Talking Video বানানো — সম্পূর্ণ গাইড">
+<meta property="og:description" content="Dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video — script থেকে upload পর্যন্ত সব ধাপ, copy-paste prompt template সহ।">
 <meta property="og:url" content="https://mdjmiah.pages.dev/blog/google-flow-bengali-talking-video.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mdjmiah.pages.dev/assets/covers/google-flow-bengali-talking-video.svg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css?v=3">
 <script src="../assets/app.js?v=3"></script>
+<style>
+.post-cover{margin:26px 0 6px}
+.post-cover img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--border);box-shadow:0 18px 44px rgba(13,18,38,.16)}
+.post-cover figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:10px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:26px 0}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ol{margin:0 0 0 20px}
+.toc li{margin:6px 0}
+.toc a{color:var(--accent);text-decoration:none;font-weight:600}
+.toc a:hover{text-decoration:underline}
+.prose pre{white-space:pre-wrap;word-break:break-word}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:14px}
+.prose table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+.prose th,.prose td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.prose th{background:var(--surface-2);font-weight:750}
+.prose tr:last-child td{border-bottom:none}
+.checklist{list-style:none;margin-left:2px}
+.checklist li{padding-left:30px;position:relative}
+.checklist li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--accent);border-radius:5px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.related-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;text-decoration:none;color:inherit}
+.related-card strong{display:block;margin-bottom:6px}
+.related-card span{color:var(--muted);font-size:.92rem}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -33,23 +58,228 @@
 </header>
 <main>
   <div class="wrap page-head">
-    <div class="meta" style="margin-bottom:12px"><span class="tag">AI Video</span><span>২৪ ডিসেম্বর ২০২৬</span><span>· MdjMiah</span></div>
-    <h1>Google Flow দিয়ে Bengali talking video বানানো</h1>
-    <p class="sub">Flow-তে dialogue prompt দিয়ে সরাসরি Bengali lip-sync talking video তৈরির সম্পূর্ণ পদ্ধতি — আলাদা voiceover লাগবে না।</p>
+    <div class="meta" style="margin-bottom:12px"><span class="tag">AI Video</span><span>আপডেট: ৩১ ডিসেম্বর ২০২৬</span><span>· MdjMiah</span><span>· পড়তে লাগবে প্রায় ১২ মিনিট</span></div>
+    <h1>Google Flow দিয়ে Bengali Talking Video বানানো — সম্পূর্ণ গাইড</h1>
+    <p class="sub">Dialogue prompt দিয়েই চরিত্র Bengali-তে কথা বলবে, lip-sync মিলবে — আলাদা voiceover লাগবে না। Script থেকে upload পর্যন্ত প্রতিটা ধাপ, copy-paste prompt সহ।</p>
+    <figure class="post-cover">
+      <img src="../assets/covers/google-flow-bengali-talking-video.svg" alt="Google Flow দিয়ে Bengali talking video tutorial cover" width="1200" height="630">
+      <figcaption>Google Flow (Veo) দিয়ে Bengali talking-head video — এই গাইডে পুরো workflow ধাপে ধাপে দেখানো হয়েছে।</figcaption>
+    </figure>
   </div>
   <article class="wrap prose">
-    <p>Google Flow (Veo) দিয়ে এখন Bengali dialogue-সহ talking video সরাসরি তৈরি করা যায় — চরিত্র নিজেই কথা বলবে, lip-sync মিলবে, আলাদা করে voiceover record বা dub করার দরকার নেই।</p>
-    <h2>ধাপ ১: Script তৈরি</h2>
-    <p>প্রথমে ছোট, পরিষ্কার script লিখুন। একটা clip-এ ১৫ সেকেন্ড পর্যন্ত হয়, তাই ৩০ সেকেন্ডের video মানে ২টা clip। প্রতি clip-এ ৩–৪টা ছোট বাক্য রাখুন, hook প্রথম বাক্যেই দিন।</p>
-    <h2>ধাপ ২: Character ও scene ঠিক করা</h2>
-    <p>একই চরিত্র সব clip-এ রাখতে চাইলে প্রতিটা clip একই reference ছবি থেকে fresh generate করুন। পোশাক, জায়গা, আলো — prompt-এ পরিষ্কার করে লিখুন যাতে clip-গুলোর মধ্যে continuity থাকে।</p>
-    <h2>ধাপ ৩: Dialogue prompt</h2>
-    <p>Prompt-এ চরিত্রের বর্ণনার পর dialogue হুবহু উদ্ধৃতি দিয়ে লিখুন। Voice নিয়ে লম্বা নির্দেশনা দিলে ফল খারাপ হতে পারে — সহজ রাখুন, Flow নিজেই স্বাভাবিক কণ্ঠ দেয়।</p>
-    <h2>ধাপ ৪: Generate ও যাচাই</h2>
-    <p>একবারে একটা clip generate করে আগে দেখে নিন — মুখ, উচ্চারণ, লেখা ঠিক আছে কিনা। ঠিক থাকলে পরের clip। Flow-তে তৈরি video বেশিদিন নাও থাকতে পারে (আমার অভিজ্ঞতায়), তাই তৈরি হলেই download করে রাখুন।</p>
-    <h2>ধাপ ৫: Edit</h2>
-    <p>Clip-গুলো জোড়া দিন। Flow-র watermark/AI চিহ্ন মুছে ফেলবেন না — platform-এর নিয়ম অনুযায়ী AI content হিসেবে চিহ্নিত রাখুন। Background music আলাদা করে edit-এ যোগ করুন — generation-এর সময় নয়।</p>
-    <div class="notice">এই tutorial-টা কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা <a href="../apps/">আমার apps</a> ঘুরে আসুন।</div>
+
+    <nav class="toc" aria-label="সূচিপত্র">
+      <h2>এই গাইডে যা যা আছে</h2>
+      <ol>
+        <li><a href="#intro">Google Flow talking video আসলে কী</a></li>
+        <li><a href="#requirements">শুরু করার আগে যা লাগবে</a></li>
+        <li><a href="#script">ধাপ ১: Script লেখা</a></li>
+        <li><a href="#character">ধাপ ২: Character ও scene-এর ছবি</a></li>
+        <li><a href="#flow-setup">ধাপ ৩: Flow project setup</a></li>
+        <li><a href="#prompt">ধাপ ৪: Talking-head prompt-এর গঠন</a></li>
+        <li><a href="#generate">ধাপ ৫: Generate ও যাচাই</a></li>
+        <li><a href="#edit">ধাপ ৬: Editing ও export</a></li>
+        <li><a href="#thumbnail">ধাপ ৭: Thumbnail, title ও upload</a></li>
+        <li><a href="#templates">Copy-paste prompt template</a></li>
+        <li><a href="#mistakes">সাধারণ ভুল ও সমাধান</a></li>
+        <li><a href="#faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</a></li>
+        <li><a href="#checklist">শেষ checklist</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="intro">Google Flow talking video আসলে কী</h2>
+    <p>Google Flow হলো Google-এর AI video তৈরির studio, যার ভেতরে Veo model দিয়ে video generate হয়। এর সবচেয়ে কাজের দিক হলো — prompt-এ dialogue লিখে দিলে চরিত্র নিজেই সেই dialogue বলে, মুখের নড়াচড়া (lip-sync) কথার সঙ্গে মেলে, এমনকি পেছনের শব্দ আর পরিবেশও তৈরি হয়ে আসে। অর্থাৎ আলাদা করে voice record, dub বা lip-sync edit — কিছুই লাগে না।</p>
+    <p>এই গাইড শেষে আপনি বানাতে পারবেন একটা ছোট Bengali talking-head video — যেমন ২০–৩০ সেকেন্ডের emotional monologue, tutorial-এর intro, বা গল্পের dialogue scene — যেটা YouTube Shorts, Facebook Reels বা Instagram-এ সরাসরি upload করা যাবে।</p>
+    <p>একটা কথা আগেই পরিষ্কার করে রাখি: AI video এখনো নিখুঁত নয়। মাঝে মাঝে মুখ বদলে যায়, উচ্চারণ ভুল হয়, হাতের আঙুল অদ্ভুত দেখায়। তাই এই গাইডে শুধু generate করা নয়, যাচাই করে ঠিক take বেছে নেওয়ার পদ্ধতিটাও সমান গুরুত্ব দিয়ে দেখানো হয়েছে।</p>
+
+    <h2 id="requirements">শুরু করার আগে যা লাগবে</h2>
+    <ul>
+      <li><strong>Google account</strong> — Flow-তে sign in করার জন্য।</li>
+      <li><strong>Flow access</strong> — Flow সাধারণত Google-এর paid AI plan-এর সঙ্গে আসে এবং প্রতি generation-এ credit খরচ হয়। Plan, credit আর দাম সময়ে সময়ে বদলায়, তাই শুরু করার আগে Flow-এর ভেতরে আপনার বর্তমান plan ও credit balance নিজে দেখে নিন। এই গাইডে কোনো নির্দিষ্ট দাম বা credit সংখ্যা ধরে নেওয়া হয়নি।</li>
+      <li><strong>Character-এর reference ছবি</strong> (ঐচ্ছিক, কিন্তু খুব কাজের) — একই চরিত্র বারবার চাইলে পরিষ্কার একটা portrait ছবি রাখুন।</li>
+      <li><strong>Script</strong> — আগে থেকে লিখে রাখা ছোট dialogue।</li>
+      <li><strong>একটা video editor</strong> — CapCut, Filmora, Premiere, যেটা আপনার আছে। Clip জোড়া, caption আর music-এর জন্য লাগবে।</li>
+    </ul>
+    <h3>Character reference ছবির টিপস</h3>
+    <ul>
+      <li>মুখ পরিষ্কার দেখা যায় এমন ছবি নিন — সামনের দিকে তাকানো, ভালো আলো, মুখ ঢাকা নেই।</li>
+      <li>পোশাক আর background সহজ রাখুন; জটিল background প্রতি clip-এ বদলে যাওয়ার ঝুঁকি বাড়ায়।</li>
+      <li>নিজের ছবি বা নিজের বানানো character ব্যবহার করুন। অন্যের মুখ অনুমতি ছাড়া ব্যবহার করবেন না — এটা platform policy-র বিরুদ্ধে যেতে পারে।</li>
+      <li>একই ছবি থেকে প্রতিটা clip <strong>fresh generate</strong> করুন। আগের clip থেকে continue/extend করলে set, পোশাক, এমনকি মুখও ধীরে ধীরে বদলে যেতে পারে — আমার নিজের কাজে এটা বারবার দেখেছি।</li>
+    </ul>
+
+    <h2 id="script">ধাপ ১: Script লেখা</h2>
+    <p>ভালো talking video-র অর্ধেক কাজ script-এই হয়ে যায়। নিয়মগুলো সহজ:</p>
+    <ul>
+      <li><strong>ছোট লাইন:</strong> প্রতি clip-এ ২–৪টা ছোট বাক্য। লম্বা dialogue দিলে মাঝপথে উচ্চারণ আর lip-sync দুটোই এলোমেলো হয়।</li>
+      <li><strong>Hook প্রথম বাক্যে:</strong> প্রথম ২ সেকেন্ডেই দর্শক ঠিক করে সে থাকবে কি না। প্রশ্ন, অবাক করা কথা বা আবেগ দিয়ে শুরু করুন।</li>
+      <li><strong>এক clip, এক ভাব:</strong> ৩০ সেকেন্ডের video মানে সাধারণত ২টা clip। প্রতিটা clip-এর dialogue আলাদা করে ভাগ করে লিখুন।</li>
+      <li><strong>বলার মতো করে লিখুন:</strong> বইয়ের ভাষা নয়, মুখে বলার ভাষা। কঠিন যুক্তাক্ষর বা ইংরেজি শব্দ বেশি থাকলে উচ্চারণ ভুল হওয়ার সম্ভাবনা বাড়ে — দরকার হলে সহজ শব্দ বেছে নিন।</li>
+      <li><strong>শেষ লাইনে payoff:</strong> শেষ বাক্যে মূল কথাটা বা এক লাইনের moral রাখুন, যাতে video-টা সম্পূর্ণ মনে হয়।</li>
+    </ul>
+    <p>উদাহরণ — ১৫ সেকেন্ডের একটা monologue script:</p>
+    <pre><code>মানুষকে ভোলা যায়, কিন্তু মায়াকে ভোলা যায় না।
+যাকে একবার মন থেকে ভালোবেসেছ,
+তার স্মৃতি প্রতিদিন ফিরে আসে।
+তুমিও কি কাউকে এভাবে মনে রেখেছ?</code></pre>
+
+    <h2 id="character">ধাপ ২: Character ও scene-এর ছবি</h2>
+    <p>দুটো পথ আছে। এক, reference ছবি upload করে সেই চরিত্রকেই কথা বলানো। দুই, prompt দিয়েই চরিত্র বর্ণনা করা। Series বানালে প্রথম পথটাই ভালো, কারণ মুখ একই থাকে।</p>
+    <p>Scene ঠিক করার সময় তিনটা জিনিস প্রতিটা clip-এ হুবহু এক রাখুন — <strong>পোশাক, জায়গা, আলো</strong>। Prompt-এ এই তিনটা প্রতিবার একই ভাষায় লিখুন। যেমন: “dark podcast studio, warm side light, black shirt, microphone in foreground” — এই লাইনটা সব clip-এ একই রাখলে continuity অনেক ভালো থাকে।</p>
+    <div class="notice"><strong>টিপস:</strong> আগে একটা still ছবি generate করে চরিত্রের look ঠিক করে নিন। Look পছন্দ হলে তবেই video generation-এ credit খরচ করুন — ভুল look-এ video বানানো মানে credit নষ্ট।</div>
+
+    <h2 id="flow-setup">ধাপ ৩: Flow project setup</h2>
+    <ol>
+      <li>Flow খুলে Google account দিয়ে sign in করুন, নতুন project তৈরি করুন।</li>
+      <li>Aspect ratio ঠিক করুন — Shorts/Reels-এর জন্য <strong>9:16 (portrait)</strong>, সাধারণ YouTube video-র জন্য 16:9।</li>
+      <li>Character reference ছবি থাকলে project-এ যোগ করুন, যাতে প্রতিটা clip-এ একই চরিত্র ব্যবহার করা যায়।</li>
+      <li>একবারে একটা clip-ই generate করুন। একসঙ্গে অনেকগুলো বানিয়ে ফেললে ভুল look বা ভুল উচ্চারণে সব credit একবারে নষ্ট হতে পারে। প্রথম clip ঠিক হলে তবেই পরেরটা।</li>
+    </ol>
+
+    <h2 id="prompt">ধাপ ৪: Talking-head prompt-এর গঠন</h2>
+    <p>ভালো prompt-এর গঠন তিন ভাগে ভাগ করা যায়:</p>
+    <ol>
+      <li><strong>Visual বর্ণনা (English-এ):</strong> কে, কোথায়, কী পোশাকে, camera কোন দিকে, আলো কেমন।</li>
+      <li><strong>Dialogue (Bengali-তে, উদ্ধৃতি চিহ্নে):</strong> চরিত্র ঠিক যা বলবে, হুবহু।</li>
+      <li><strong>Direction (ছোট করে):</strong> আবেগ আর বলার ভঙ্গি — যেমন “soft emotional tone, looking slightly to the side”। Voice নিয়ে লম্বা নির্দেশনা দিলে ফল উল্টো খারাপ হতে পারে; সহজ রাখুন, Flow নিজেই স্বাভাবিক কণ্ঠ দেয়।</li>
+    </ol>
+    <p>Copy-paste করার মতো একটা সম্পূর্ণ উদাহরণ:</p>
+    <pre><code>A young Bengali man in a black shirt sits in a dark podcast
+studio, warm side light, professional microphone in the
+foreground, looking slightly to the side, cinematic close-up,
+photorealistic, vertical 9:16.
+
+He speaks in Bengali with a soft emotional tone:
+"মানুষকে ভোলা যায়, কিন্তু মায়াকে ভোলা যায় না।
+যাকে একবার মন থেকে ভালোবেসেছ, তার স্মৃতি প্রতিদিন ফিরে আসে।"
+
+Natural lip-sync, subtle facial expressions, no subtitles,
+no text on screen.</code></pre>
+    <p>খেয়াল করুন — শেষে “no subtitles, no text on screen” লেখা আছে। না লিখলে AI মাঝে মাঝে ভুল বানানের লেখা বসিয়ে দেয়, যেটা পরে সরানো যায় না। Caption আমরা editing-এ নিজেরা বসাব।</p>
+    <h3>Voice ও dialogue direction</h3>
+    <ul>
+      <li>আবেগ এক-দুই শব্দে বলুন: <em>soft, emotional, confident, cheerful</em>।</li>
+      <li>গতি নিয়ে নির্দেশ দরকার হলে “slow and clear” জাতীয় ছোট নির্দেশ দিন।</li>
+      <li>এক clip-এ একজনই কথা বলুক। দুজন একসঙ্গে বললে কে কোন লাইন বলবে, AI গুলিয়ে ফেলে। দুজনের scene হলে আলাদা clip-এ আলাদা করে বানান।</li>
+    </ul>
+
+    <h2 id="generate">ধাপ ৫: Generate ও যাচাই</h2>
+    <p>Generate করার পর clip-টা পুরোটা মন দিয়ে দেখুন ও শুনুন। এই পাঁচটা জিনিস যাচাই করুন:</p>
+    <ul>
+      <li><strong>মুখ:</strong> চরিত্রের মুখ reference-এর সঙ্গে মিলছে কি না, মাঝপথে বদলে যাচ্ছে কি না।</li>
+      <li><strong>Lip-sync:</strong> মুখের নড়াচড়া কথার সঙ্গে মিলছে কি না।</li>
+      <li><strong>উচ্চারণ:</strong> প্রতিটা শব্দ ঠিক বলছে কি না — বিশেষ করে নাম আর কঠিন শব্দ।</li>
+      <li><strong>হাত ও শরীর:</strong> আঙুলের সংখ্যা, হাতের নড়াচড়া স্বাভাবিক কি না।</li>
+      <li><strong>Background:</strong> পেছনের জিনিসপত্র — sign, বই, জানালা — স্থির আছে কি না, অদ্ভুত লেখা এসেছে কি না।</li>
+    </ul>
+    <p>কোনো একটা জায়গায় খুঁত থাকলে সেই take বাদ দিয়ে আবার generate করুন। একই prompt-এ আবার চেষ্টা করলেই অনেক সময় ঠিক হয়ে যায়। বারবার একই ভুল হলে dialogue ছোট করুন বা কঠিন শব্দ বদলে দিন।</p>
+    <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> clip পছন্দ হলেই সঙ্গে সঙ্গে <strong>download করে নিজের কাছে রেখে দিন</strong>। Cloud-এ তৈরি video চিরদিন থাকবে এমন নিশ্চয়তা নেই — নিজের অভিজ্ঞতায় দেখেছি, দেরি করলে পছন্দের take হারিয়ে যেতে পারে।</div>
+
+    <h2 id="edit">ধাপ ৬: Editing ও export</h2>
+    <ol>
+      <li><strong>শুরুর স্থির অংশ কাটুন:</strong> AI clip প্রায়ই এক মুহূর্ত স্থির pose দিয়ে শুরু হয়। ওই অংশটা trim করে দিন, যাতে video প্রথম frame থেকেই নড়াচড়ায় শুরু হয়।</li>
+      <li><strong>Clip জোড়া দিন:</strong> দুটো clip-এর মাঝে ছোট crossfade (প্রায় ০.৩ সেকেন্ড) দিলে জোড়াটা চোখে লাগে না। Audio-তেও একই crossfade দিন।</li>
+      <li><strong>Caption বসান:</strong> নিজের script থেকে caption লিখুন — প্রতি card-এ ২–৬টা শব্দ, বড় ও পরিষ্কার font। AI-এর auto caption-এর ওপর ভরসা করবেন না, Bengali-তে ভুল হয়।</li>
+      <li><strong>Background music:</strong> আসল music ব্যবহার করুন (নিজের track বা royalty-free library থেকে), কণ্ঠের অনেক নিচে volume রাখুন। Generation-এর সময় music চাইবেন না — editing-এ যোগ করলেই নিয়ন্ত্রণ আপনার হাতে থাকে।</li>
+      <li><strong>Export:</strong> Shorts/Reels-এর জন্য 1080×1920 (9:16), MP4 (H.264)। মুখ যেন উপরের ও নিচের UI-এর আড়ালে না পড়ে — মাঝখানে রাখুন, ডানদিকের button-এর জায়গাটা ফাঁকা রাখুন।</li>
+    </ol>
+
+    <h2 id="thumbnail">ধাপ ৭: Thumbnail, title ও upload</h2>
+    <ul>
+      <li><strong>Thumbnail:</strong> চরিত্রের পরিষ্কার মুখ + ৩–৫ শব্দের বড় hook text। লেখা যেন mobile-এ ছোট আকারেও পড়া যায়।</li>
+      <li><strong>Title:</strong> প্রথম অংশেই মূল কথা বা প্রশ্ন রাখুন, যেমন “মানুষকে ভোলা যায়, মায়াকে যায় না”।</li>
+      <li><strong>Description ও hashtag:</strong> video সম্পর্কে ২–৩ লাইন, তারপর প্রাসঙ্গিক hashtag।</li>
+      <li><strong>AI disclosure:</strong> platform যেখানে AI-generated content চিহ্নিত করতে বলে, সেখানে অবশ্যই চিহ্নিত করুন। Flow-র দেওয়া AI চিহ্ন/watermark মুছে ফেলার চেষ্টা করবেন না — এটা নিয়মের বিরুদ্ধে যেতে পারে।</li>
+      <li><strong>Upload-এর আগে:</strong> পুরো video একবার phone-এ চালিয়ে দেখুন — শব্দ, caption, মুখের অবস্থান সব ঠিক আছে কি না।</li>
+    </ul>
+
+    <h2 id="templates">Copy-paste prompt template</h2>
+    <p>তিন ধরনের video-র জন্য তৈরি template। Dialogue-এর জায়গায় নিজের লাইন বসালেই হবে।</p>
+    <h3>১. Emotional monologue</h3>
+    <pre><code>A young Bengali man in a black shirt sits in a dark podcast
+studio, warm side light, microphone in the foreground,
+looking slightly to the side, cinematic close-up,
+photorealistic, vertical 9:16.
+
+He speaks in Bengali, soft and emotional:
+"[এখানে আপনার ২–৩ লাইনের dialogue]"
+
+Natural lip-sync, subtle expressions, no subtitles, no text.</code></pre>
+    <h3>২. Tutorial talking head</h3>
+    <pre><code>A friendly Bengali teacher sits at a clean desk in a bright
+home studio, bookshelf behind, looking directly at the
+camera, medium close-up, photorealistic, vertical 9:16.
+
+He speaks in Bengali, clear and confident, like teaching:
+"[এখানে আপনার ২–৩ লাইনের dialogue]"
+
+Natural lip-sync, gentle hand gestures, no subtitles, no text.</code></pre>
+    <h3>৩. Story dialogue</h3>
+    <pre><code>An elderly Bengali woman in a white saree sits on a village
+veranda in soft evening light, looking at the camera as if
+speaking to someone beside her, cinematic, photorealistic,
+vertical 9:16.
+
+She speaks in Bengali, warm and slow:
+"[এখানে আপনার ২–৩ লাইনের dialogue]"
+
+Natural lip-sync, realistic skin and fabric detail,
+no subtitles, no text.</code></pre>
+
+    <h2 id="mistakes">সাধারণ ভুল ও সমাধান</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>সমস্যা</th><th>কারণ</th><th>সমাধান</th></tr></thead>
+      <tbody>
+        <tr><td>প্রতি clip-এ মুখ বদলে যায়</td><td>Reference ছবি নেই, বা আগের clip থেকে continue করা</td><td>একই reference ছবি থেকে প্রতিটা clip fresh generate করুন; পোশাক/জায়গা/আলোর বর্ণনা হুবহু এক রাখুন</td></tr>
+        <tr><td>ভুল ভাষা বা উচ্চারণ</td><td>Dialogue লম্বা, কঠিন শব্দ বেশি</td><td>লাইন ছোট করুন, সহজ শব্দ নিন, “speaks in Bengali” স্পষ্ট করে লিখুন</td></tr>
+        <tr><td>হাতে অতিরিক্ত আঙুল</td><td>AI video-র পরিচিত সীমাবদ্ধতা</td><td>Close-up framing রাখুন যাতে হাত কম দেখা যায়; খারাপ take বাদ দিয়ে আবার generate করুন</td></tr>
+        <tr><td>পর্দায় ভুল বানানের লেখা</td><td>Prompt-এ নিষেধ করা হয়নি</td><td>Prompt-এর শেষে “no subtitles, no text on screen” যোগ করুন</td></tr>
+        <tr><td>লম্বা dialogue-এ শেষের দিকে গোলমাল</td><td>এক clip-এ বেশি কথা</td><td>Dialogue ভাগ করে দুটো clip বানান, editing-এ জোড়া দিন</td></tr>
+        <tr><td>Background বদলে যায়</td><td>Scene-এর বর্ণনা প্রতি clip-এ আলাদা</td><td>Scene-এর লাইনটা copy-paste করে সব clip-এ এক রাখুন</td></tr>
+        <tr><td>Watermark/AI চিহ্ন</td><td>Platform-এর স্বচ্ছতা নিয়ম</td><td>মুছবেন না; upload-এর সময় AI content হিসেবে চিহ্নিত করুন</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</h2>
+    <h3>Flow দিয়ে Bengali dialogue কি সত্যিই ঠিকমতো হয়?</h3>
+    <p>হয়, তবে ছোট ও সহজ লাইনে সবচেয়ে ভালো ফল পাওয়া যায়। লম্বা বা কঠিন বাক্যে উচ্চারণ ভুল হতে পারে — তাই প্রতি clip-এ ২–৪টা ছোট বাক্যই নিরাপদ।</p>
+    <h3>একটা clip কত সেকেন্ডের হয়?</h3>
+    <p>সাধারণত ছোট clip হয় — তাই বড় video মানে কয়েকটা clip জোড়া দেওয়া। ঠিক কত সেকেন্ড পাবেন তা আপনার plan ও model অনুযায়ী বদলাতে পারে; Flow-এর ভেতরে বর্তমান সীমা দেখে নিন।</p>
+    <h3>নিজের মুখ ব্যবহার করা যাবে?</h3>
+    <p>নিজের ছবি হলে যাবে। অন্য কারও মুখ বা কণ্ঠ অনুমতি ছাড়া ব্যবহার করবেন না — এতে platform policy ও আইনি দুই ধরনের ঝুঁকিই আছে।</p>
+    <h3>Credit বাঁচানোর উপায় কী?</h3>
+    <p>আগে still ছবিতে look ঠিক করুন, একবারে একটা clip generate করুন, script আগে থেকে তৈরি রাখুন। ভুল script-এ বারবার generation-ই credit নষ্টের সবচেয়ে বড় কারণ।</p>
+    <h3>AI video দিয়ে কি monetization হবে?</h3>
+    <p>শুধু AI দিয়ে বানানো, হুবহু একই ধরনের video বারবার upload করলে platform সেটাকে কম মূল্যের/repetitive content ধরতে পারে। নিজের script, নিজের ভাবনা, নিজের editing ও caption যোগ করলে originality বাড়ে। সবচেয়ে নিরাপদ পথ হলো নিজের কণ্ঠ বা নিজের উপস্থিতি মেশানো। Upload-এর আগে platform-এর বর্তমান monetization ও AI policy পড়ে নিন।</p>
+    <h3>Caption কি AI দিয়ে বানাব?</h3>
+    <p>না। নিজের script থেকে editing-এ caption বসান। Bengali auto-caption-এ ভুল বেশি হয়, আর নিজের লেখা caption-ই দর্শকের জন্য পরিষ্কার।</p>
+    <h3>Video download করে রাখা কেন জরুরি?</h3>
+    <p>Cloud project বা generation চিরদিন থাকার নিশ্চয়তা নেই। পছন্দের take সঙ্গে সঙ্গে download করে নিজের folder-এ সাজিয়ে রাখুন।</p>
+    <h3>Flow-এর শর্ত ও দাম কোথায় দেখব?</h3>
+    <p>Flow-এর ভেতরে আপনার plan-এর পাতায় এবং Google-এর অফিসিয়াল শর্তাবলিতে। এগুলো বদলায়, তাই বড় project শুরুর আগে একবার দেখে নেওয়াই বুদ্ধিমানের কাজ।</p>
+
+    <h2 id="checklist">শেষ checklist</h2>
+    <ul class="checklist">
+      <li>Script ছোট লাইনে ভাগ করা, hook প্রথম বাক্যে</li>
+      <li>Character reference ছবি ও scene-এর বর্ণনা সব clip-এ এক</li>
+      <li>Prompt-এ dialogue উদ্ধৃতিতে, শেষে “no subtitles, no text”</li>
+      <li>একবারে একটা clip, যাচাই করে তবেই পরেরটা</li>
+      <li>পছন্দের take সঙ্গে সঙ্গে download করা</li>
+      <li>শুরুর স্থির অংশ trim, clip-এর মাঝে ছোট crossfade</li>
+      <li>নিজের script থেকে caption, আসল music কণ্ঠের নিচে</li>
+      <li>Export 1080×1920, মুখ safe zone-এর মধ্যে</li>
+      <li>Thumbnail-এ বড় hook text, title-এ মূল কথা আগে</li>
+      <li>AI content চিহ্নিত করা, phone-এ শেষবার চালিয়ে দেখা</li>
+    </ul>
+
+    <h2>আরও tutorial</h2>
+    <div class="related-grid">
+      <a class="related-card" href="remove-bg-photopea-thumbnail.html"><strong>remove.bg ও Photopea দিয়ে thumbnail বানানো</strong><span>Professional YouTube thumbnail — background সরানো থেকে final design পর্যন্ত।</span></a>
+      <a class="related-card" href="android-app-play-store-publish.html"><strong>Android app Play Store-এ publish করার ধাপ</strong><span>Keystore ও signed AAB থেকে listing আর review submission পর্যন্ত।</span></a>
+    </div>
+    <div class="notice">এই গাইড কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, আমার তৈরি <a href="../apps/">apps ও project</a> ঘুরে আসুন, অথবা website/app নিয়ে কথা বলতে <a href="../contact.html">যোগাযোগ করুন</a>।</div>
   </article>
 </main>
 <footer class="site-footer">
