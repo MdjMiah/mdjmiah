@@ -3,77 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LibraVault — Books, Audiobooks &amp; Cinema | MdjMiah</title>
-<meta name="description" content="LibraVault is a free app by MdjMiah for browsing, reading, listening to and watching public-domain and openly licensed material preserved by the Internet Archive.">
+<title>LibraVault: Books &amp; Audio — Free Books, Audiobooks &amp; Classic Films | MdjMiah</title>
+<meta name="description" content="LibraVault: Books & Audio by MdjMiah — a free Android app (63 MB, Books & Reference) to read public-domain books, listen to audiobooks with background playback and watch classic films from the Internet Archive. Live on Google Play.">
 <link rel="canonical" href="https://mdjmiah.pages.dev/apps/libravault/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MdjMiah">
-<meta property="og:title" content="LibraVault — Books, Audiobooks &amp; Cinema">
-<meta property="og:description" content="Read, listen and watch public-domain and openly licensed material from the Internet Archive, in a clean and organized interface.">
+<meta property="og:title" content="LibraVault: Books &amp; Audio — Free Books, Audiobooks &amp; Classic Films">
+<meta property="og:description" content="Read, listen and watch public-domain and openly licensed material from the Internet Archive — free on Google Play and on the web at ebookmela.co.in.">
 <meta property="og:url" content="https://mdjmiah.pages.dev/apps/libravault/">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://mdjmiah.pages.dev/assets/libravault/feature-graphic.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LibraVault: Books &amp; Audio — Free Books, Audiobooks &amp; Classic Films">
+<meta name="twitter:description" content="Free Android app by MdjMiah: public-domain books, audiobooks with background playback, and classic films from the Internet Archive.">
+<meta name="twitter:image" content="https://mdjmiah.pages.dev/assets/libravault/feature-graphic.webp">
+<link rel="icon" href="../../assets/libravault/app-icon.png">
 <link rel="stylesheet" href="../../assets/style.css?v=3">
 <script src="../../assets/app.js?v=3"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LibraVault: Books & Audio",
+  "operatingSystem": "Android",
+  "applicationCategory": "Books & Reference",
+  "softwareVersion": "1.0",
+  "fileSize": "63 MB",
+  "datePublished": "2026-12-30",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql",
+  "image": "https://mdjmiah.pages.dev/assets/libravault/feature-graphic.webp",
+  "description": "Free app to read public-domain books, listen to audiobooks with background playback and watch classic films preserved by the Internet Archive.",
+  "author": { "@type": "Person", "name": "MdjMiah" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <style>
-  /* LibraVault landing — page-specific, uses shared design tokens */
+  /* LibraVault landing — real data, real screenshots; shared design tokens */
   .app-hero{padding:64px 0 56px;background:
     radial-gradient(720px 340px at 12% -10%,var(--accent-soft),transparent 60%),
     radial-gradient(620px 320px at 92% 0%,color-mix(in srgb,var(--accent-2) 14%,transparent),transparent 60%),
     var(--bg-soft);border-bottom:1px solid var(--border)}
-  .app-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .app-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
   @media(max-width:860px){.app-hero-grid{grid-template-columns:1fr}}
   .app-id{display:flex;align-items:center;gap:18px;margin-bottom:20px}
-  .app-icon{width:84px;height:84px;border-radius:22px;flex:none;display:grid;place-items:center;
-    font-size:2.5rem;background:linear-gradient(140deg,var(--accent),var(--accent-2));
-    box-shadow:var(--shadow)}
+  .app-icon{width:88px;height:88px;border-radius:22px;flex:none;object-fit:cover;
+    box-shadow:var(--shadow);border:1px solid var(--border)}
   .app-id h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
   .app-id .byline{color:var(--muted);font-weight:600;margin-top:4px}
-  .app-hero .tagline{font-size:1.16rem;color:var(--muted);max-width:600px}
+  .app-hero .tagline{font-size:1.16rem;color:var(--muted);max-width:620px}
   .status-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;align-items:center}
-  .hero-note{margin-top:16px;font-size:.9rem;color:var(--muted)}
-  /* Phone mockup */
-  .phone{width:min(290px,80vw);margin:0 auto;aspect-ratio:9/19;border-radius:38px;
-    background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);
-    padding:14px;position:relative}
-  .phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
-    width:88px;height:20px;border-radius:999px;background:var(--surface-2)}
-  .phone-screen{height:100%;border-radius:26px;overflow:hidden;background:var(--bg-soft);
-    border:1px solid var(--border);padding:44px 16px 16px;display:flex;flex-direction:column;gap:12px}
-  .mock-search{height:38px;border-radius:999px;background:var(--surface);border:1px solid var(--border);
-    display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:.82rem;font-weight:600}
-  .mock-chips{display:flex;gap:6px}
-  .mock-chips span{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;
-    background:var(--surface-2);color:var(--muted)}
-  .mock-chips span.on{background:var(--accent);color:#fff}
-  .mock-book{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);
-    border-radius:14px;padding:12px;align-items:center}
-  .mock-cover{width:44px;height:60px;border-radius:6px;flex:none;display:grid;place-items:center;font-size:1.25rem}
-  .c1{background:linear-gradient(150deg,#4f46e5,#0891b2)} .c2{background:linear-gradient(150deg,#b45309,#d4af37)}
-  .c3{background:linear-gradient(150deg,#15803d,#0891b2)} .c4{background:linear-gradient(150deg,#7c3aed,#db2777)}
-  .mock-lines{flex:1;display:flex;flex-direction:column;gap:7px}
-  .mock-lines i{display:block;height:9px;border-radius:99px;background:var(--surface-2)}
-  .mock-lines i.short{width:55%}
-  .mock-player{margin-top:auto;background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    border-radius:16px;color:#fff;padding:14px;display:flex;align-items:center;gap:12px}
-  .mock-player .play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);
-    display:grid;place-items:center;font-size:1rem;flex:none}
-  .mock-player b{font-size:.85rem;display:block;line-height:1.3}
-  .mock-player small{opacity:.85;font-size:.72rem}
-  .mock-caption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
-  /* Screenshot placeholders */
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px}
+  .hero-note{margin-top:16px;font-size:.92rem;color:var(--muted)}
+  .trust-points{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .trust-points li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+  .trust-points svg{flex:none;margin-top:3px;color:var(--success)}
+  .hero-shot{width:min(300px,82vw);margin:0 auto}
+  .hero-shot a{display:block;border-radius:36px;overflow:hidden;border:1px solid var(--border);
+    box-shadow:var(--shadow);background:var(--surface);padding:10px}
+  .hero-shot img{width:100%;height:auto;display:block;border-radius:27px}
+  .hero-shot figcaption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+  .feature-banner{margin-top:44px;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .feature-banner img{width:100%;height:auto;display:block}
+  /* Screenshot gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:20px}
   .shot{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
-  .shot .phone{width:min(150px,70vw);padding:9px;border-radius:26px}
-  .shot .phone::before{width:56px;height:13px;top:7px}
-  .shot .phone-screen{border-radius:18px;padding:30px 10px 10px;gap:8px}
-  .shot h3{margin-top:16px;font-size:1rem}
+    padding:16px;text-align:center;box-shadow:var(--shadow)}
+  .shot a{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+  .shot img{width:100%;height:auto;display:block;transition:transform .25s ease}
+  .shot a:hover img{transform:scale(1.03)}
+  .shot h3{margin-top:14px;font-size:1rem}
   .shot p{color:var(--muted);font-size:.88rem;margin-top:4px}
-  .shot .soon{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--warn);
-    background:color-mix(in srgb,var(--warn) 14%,transparent);padding:3px 10px;border-radius:999px}
-  /* FAQ */
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow)}
+  .step-n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;
+    font-weight:800;background:linear-gradient(140deg,var(--accent),var(--accent-2));margin-bottom:14px}
+  .step h3{font-size:1.05rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.94rem}
+  /* App info */
+  .info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;max-width:860px}
+  .info-row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:15px 22px;
+    border-bottom:1px solid var(--border)}
+  .info-row:last-child{border-bottom:none}
+  .info-row dt{font-weight:700;color:var(--muted)}
+  .info-row dd{font-weight:600}
+  @media(max-width:560px){.info-row{grid-template-columns:1fr;gap:2px}}
+  /* FAQ + final CTA */
   .faq{max-width:800px}
   .faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;
     padding:18px 22px;margin-bottom:12px}
@@ -83,6 +99,13 @@
   .faq details[open] summary::after{content:"–"}
   .faq details p{color:var(--muted);margin-top:10px;font-size:.96rem}
   .legal-note{max-width:800px}
+  .final-cta{border-radius:calc(var(--radius) + 6px);padding:44px 32px;text-align:center;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+  .final-cta h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+  .final-cta p{opacity:.92;margin:12px auto 24px;max-width:560px}
+  .final-cta .hero-cta{justify-content:center}
+  .final-cta .btn-primary{background:#fff;color:var(--accent)}
+  .final-cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 </style>
 </head>
 <body>
@@ -104,47 +127,91 @@
 <main>
   <!-- Hero -->
   <div class="app-hero">
-    <div class="wrap app-hero-grid">
-      <div>
-        <div class="app-id">
-          <div class="app-icon" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17.6 5.2l3.4.9-4.1 15-3.4-.9z"/></svg></div>
-          <div>
-            <h1>LibraVault</h1>
-            <p class="byline">by MdjMiah</p>
+    <div class="wrap">
+      <div class="app-hero-grid">
+        <div>
+          <div class="app-id">
+            <img class="app-icon" src="../../assets/libravault/app-icon.png" alt="LibraVault app icon" width="88" height="88">
+            <div>
+              <h1>LibraVault: Books &amp; Audio</h1>
+              <p class="byline">by MdjMiah · Books &amp; Reference</p>
+            </div>
           </div>
+          <p class="tagline">A free library in your pocket — read public-domain books, listen to audiobooks with background playback, and watch classic films preserved by the Internet Archive, all in one clean interface where everything is within easy reach.</p>
+          <div class="status-row">
+            <span class="badge badge-live">Live on Google Play</span>
+            <span class="badge badge-live">Web live</span>
+            <span class="tag">Free with ads</span>
+            <span class="tag">Version 1.0</span>
+            <span class="tag">63 MB</span>
+            <span class="tag">12+</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="currentColor" stroke="none"/></svg> Get it on Google Play</a>
+            <a class="btn btn-ghost" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open web version ↗</a>
+            <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          </div>
+          <ul class="trust-points">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> No account needed — install and start reading</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Audiobooks keep playing in the background</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg> Public-domain &amp; openly licensed classics, free</li>
+          </ul>
+          <p class="hero-note">New release — live on Google Play since 30 December 2026. Also available on the web at ebookmela.co.in.</p>
         </div>
-        <p class="tagline">Books, audiobooks and cinema from the public domain and open licences — preserved by the Internet Archive, organized in a clean interface where everything is within easy reach.</p>
-        <div class="status-row">
-          <span class="badge badge-live">Web live</span>
-          <span class="badge badge-live">Android: Live on Google Play</span>
-          <span class="tag">Free</span>
-          <span class="tag">Books · Audio · Film</span>
-        </div>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="currentColor" stroke="none"/></svg> Get it on Google Play</a>
-          <a class="btn btn-ghost" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open LibraVault on the web ↗</a>
-          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
-        </div>
-        <p class="hero-note">The Android app, LibraVault: Books &amp; Audio, is live on Google Play since 30 December 2026.</p>
+        <figure class="hero-shot">
+          <a href="../../assets/libravault/01-explore-home.webp" target="_blank" rel="noopener">
+            <img src="../../assets/libravault/01-explore-home.webp" alt="LibraVault app home screen — explore books, audiobooks and films" width="540" height="960" fetchpriority="high">
+          </a>
+          <figcaption>Real screenshot from the Android app — tap to view full size</figcaption>
+        </figure>
       </div>
-      <div aria-hidden="true">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="mock-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none;margin-right:7px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Search books, audio, film…</div>
-            <div class="mock-chips"><span class="on">All</span><span>Books</span><span>Audio</span><span>Film</span></div>
-            <div class="mock-book"><div class="mock-cover c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2Z"/><path d="M12 6.5v14"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-book"><div class="mock-cover c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-book"><div class="mock-cover c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-player"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="currentColor" stroke="none"/></svg></span><span><b>Now playing</b><small>Audiobook · background playback</small></span></div>
-          </div>
-        </div>
-        <p class="mock-caption">Interface preview — illustrative mockup</p>
+      <div class="feature-banner">
+        <img src="../../assets/libravault/feature-graphic.webp" alt="LibraVault feature graphic — books, audiobooks and classic cinema" width="1024" height="500" loading="lazy">
       </div>
     </div>
   </div>
 
-  <!-- Features -->
+  <!-- Screenshot gallery -->
   <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Real screenshots</h2>
+          <p>Straight from the app on Google Play — tap any screenshot to see it full size.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <a href="../../assets/libravault/01-explore-home.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/01-explore-home.webp" alt="LibraVault explore home screen" width="540" height="960" loading="lazy"></a>
+          <h3>Explore</h3>
+          <p>Books, audio and film in one organized home.</p>
+        </figure>
+        <figure class="shot">
+          <a href="../../assets/libravault/02-item-details.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/02-item-details.webp" alt="LibraVault item details screen" width="540" height="960" loading="lazy"></a>
+          <h3>Item details</h3>
+          <p>Cover, description and licence before you open.</p>
+        </figure>
+        <figure class="shot">
+          <a href="../../assets/libravault/03-pdf-reader.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/03-pdf-reader.webp" alt="LibraVault PDF reader screen" width="540" height="960" loading="lazy"></a>
+          <h3>PDF reader</h3>
+          <p>Comfortable reading with nothing in the way.</p>
+        </figure>
+        <figure class="shot">
+          <a href="../../assets/libravault/04-audio-studio.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/04-audio-studio.webp" alt="LibraVault audio studio player screen" width="540" height="960" loading="lazy"></a>
+          <h3>Audio studio</h3>
+          <p>Audiobooks with background playback.</p>
+        </figure>
+        <figure class="shot">
+          <a href="../../assets/libravault/05-cinema-video.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/05-cinema-video.webp" alt="LibraVault cinema video player screen" width="540" height="960" loading="lazy"></a>
+          <h3>Cinema</h3>
+          <p>Classic films, ready to watch.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="block" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -156,12 +223,12 @@
         <div class="card">
           <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2Z"/><path d="M12 6.5v14"/></svg></div>
           <h3>Read classic books</h3>
-          <p>Browse and read public-domain and openly licensed books in a clean, distraction-free reader.</p>
+          <p>Browse and read public-domain and openly licensed books in a clean PDF reader.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div>
-          <h3>Listen to audiobooks</h3>
-          <p>Play audiobooks and recordings with background playback, so listening continues while you do other things.</p>
+          <h3>Listen anywhere</h3>
+          <p>Audiobooks and recordings play in the background, so listening continues while you do other things.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg></div>
@@ -170,73 +237,75 @@
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-          <h3>Search &amp; filter</h3>
-          <p>Find items by title, creator, language, subject and licence — organized by type, so the right thing is easy to reach.</p>
+          <h3>Search &amp; browse</h3>
+          <p>Find items by title, creator, language and subject — organized by type, so the right thing is easy to reach.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><path d="M6 3h12v18l-6-4.5L6 21V3Z"/></svg></div>
-          <h3>Collections &amp; bookmarks</h3>
-          <p>Save bookmarks, build your own collections and pick up your reading history where you left off, on your device.</p>
+          <h3>Bookmarks &amp; history</h3>
+          <p>Save bookmarks and pick up your reading history where you left off, kept on your device.</p>
         </div>
         <div class="card">
-          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><path d="M6.5 18.5h10.7a4.3 4.3 0 0 0 .8-8.5A6.5 6.5 0 0 0 5.6 11 3.8 3.8 0 0 0 6.5 18.5Z"/></svg></div>
-          <h3>Optional account sync</h3>
-          <p>Use the app fully without an account. Where available, an optional account can sync your library across devices.</p>
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:var(--accent)"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>Licence info up front</h3>
+          <p>Every item shows its details and licence, so you know what you are opening before you tap.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Screenshots (placeholders until real captures are ready) -->
+  <!-- How it works -->
   <section class="block" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>A look inside</h2>
-          <p>Real screenshots will be added with the Android release. These previews show the planned screens.</p>
+          <h2>How it works</h2>
+          <p>From install to your first chapter in under a minute.</p>
         </div>
       </div>
-      <div class="shots">
-        <div class="shot">
-          <div class="phone" aria-hidden="true"><div class="phone-screen">
-            <div class="mock-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none;margin-right:7px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Search…</div>
-            <div class="mock-book"><div class="mock-cover c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2Z"/><path d="M12 6.5v14"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-book"><div class="mock-cover c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-book"><div class="mock-cover c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-          </div></div>
-          <h3>Browse &amp; search</h3>
-          <p>Books, audio and film in one organized catalogue.</p>
-          <span class="soon">Screenshot coming soon</span>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <h3>Install free</h3>
+          <p>Get LibraVault: Books &amp; Audio from Google Play — 63 MB, no account needed to start.</p>
         </div>
-        <div class="shot">
-          <div class="phone" aria-hidden="true"><div class="phone-screen">
-            <div class="mock-lines" style="gap:10px"><i></i><i></i><i></i><i class="short"></i><i></i><i></i><i></i><i class="short"></i></div>
-          </div></div>
-          <h3>Clean reader</h3>
-          <p>Comfortable reading with nothing in the way.</p>
-          <span class="soon">Screenshot coming soon</span>
+        <div class="step">
+          <div class="step-n">2</div>
+          <h3>Explore &amp; search</h3>
+          <p>Browse books, audiobooks and films, or search by title, creator, language and subject.</p>
         </div>
-        <div class="shot">
-          <div class="phone" aria-hidden="true"><div class="phone-screen">
-            <div class="mock-cover c3" style="width:100%;height:110px;border-radius:14px;font-size:2rem"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></div>
-            <div class="mock-lines"><i></i><i class="short"></i></div>
-            <div class="mock-player"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="currentColor" stroke="none"/></svg></span><span><b>Chapter 1</b><small>Background playback</small></span></div>
-          </div></div>
-          <h3>Audio player</h3>
-          <p>Audiobooks that keep playing in the background.</p>
-          <span class="soon">Screenshot coming soon</span>
-        </div>
-        <div class="shot">
-          <div class="phone" aria-hidden="true"><div class="phone-screen">
-            <div class="mock-book"><div class="mock-cover c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M6 3h12v18l-6-4.5L6 21V3Z"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-book"><div class="mock-cover c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17.6 5.2l3.4.9-4.1 15-3.4-.9z"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-            <div class="mock-book"><div class="mock-cover c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;color:#fff"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7l-5.4 2.9 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div><div class="mock-lines"><i></i><i class="short"></i></div></div>
-          </div></div>
-          <h3>Your library</h3>
-          <p>Bookmarks, collections and history in one place.</p>
-          <span class="soon">Screenshot coming soon</span>
+        <div class="step">
+          <div class="step-n">3</div>
+          <h3>Read, listen, watch</h3>
+          <p>Open the reader, press play on an audiobook, or start a classic film — bookmarks keep your place.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- App info -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>App information</h2>
+          <p>Exactly as listed on Google Play.</p>
+        </div>
+      </div>
+      <dl class="info-card">
+        <div class="info-row"><dt>App name</dt><dd>LibraVault: Books &amp; Audio</dd></div>
+        <div class="info-row"><dt>Developer</dt><dd>MdjMiah</dd></div>
+        <div class="info-row"><dt>Category</dt><dd>Books &amp; Reference</dd></div>
+        <div class="info-row"><dt>Version</dt><dd>1.0</dd></div>
+        <div class="info-row"><dt>Size</dt><dd>63 MB</dd></div>
+        <div class="info-row"><dt>Price</dt><dd>Free · contains ads</dd></div>
+        <div class="info-row"><dt>Content rating</dt><dd>12+ (Parental Guidance)</dd></div>
+        <div class="info-row"><dt>Updated</dt><dd>24 December 2026</dd></div>
+        <div class="info-row"><dt>Live on Google Play</dt><dd>Since 30 December 2026 — new release — not yet rated on Google Play</dd></div>
+        <div class="info-row"><dt>Web version</dt><dd><a href="https://ebookmela.co.in" target="_blank" rel="noopener">ebookmela.co.in</a></dd></div>
+        <div class="info-row"><dt>Content source</dt><dd>Internet Archive (archive.org) — public-domain and openly licensed material</dd></div>
+        <div class="info-row"><dt>Privacy</dt><dd><a href="privacy.html">LibraVault Privacy Policy</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -249,9 +318,9 @@
         </div>
       </div>
       <div class="legal-note">
-        <p style="color:var(--muted)">LibraVault focuses on public-domain and openly licensed material preserved by the Internet Archive. Licence terms can vary by item, so always check each item's page on archive.org before reusing anything. Features may differ between the web and Android versions, and the Android version may show ads.</p>
+        <p style="color:var(--muted)">LibraVault focuses on public-domain and openly licensed material preserved by the Internet Archive. Licence terms can vary by item, so always check each item's page on archive.org before reusing anything. Features may differ between the web and Android versions, and the Android version contains ads.</p>
         <div class="notice">
-          LibraVault does not host files itself — content and metadata are requested directly from the Internet Archive (archive.org). <strong>LibraVault is an independent app by MdjMiah and is not affiliated with the Internet Archive.</strong>
+          LibraVault does not host files itself — content and metadata are requested directly from the Internet Archive (archive.org). <strong>LibraVault is an independent app by MdjMiah and is not affiliated with the Internet Archive.</strong> If you are a rights holder and believe an item should not be listed, please <a href="../../contact.html">contact MdjMiah</a> and it will be reviewed promptly.
         </div>
       </div>
     </div>
@@ -268,33 +337,46 @@
       <div class="faq">
         <details>
           <summary>Is LibraVault free?</summary>
-          <p>Yes. LibraVault is free to use on the web and on Android, supported by ads.</p>
+          <p>Yes. LibraVault is free to download and use on Android and on the web, supported by ads. There is no subscription needed to read, listen or watch.</p>
         </details>
         <details>
-          <summary>Is the Android app available?</summary>
-          <p>Yes — LibraVault: Books &amp; Audio went live on Google Play on 30 December 2026. <a href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener">Get it on Google Play</a>, or use the web version at ebookmela.co.in.</p>
+          <summary>Where can I get the Android app?</summary>
+          <p>LibraVault: Books &amp; Audio went live on Google Play on 30 December 2026. <a href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener">Get it on Google Play</a>, or use the web version at <a href="https://ebookmela.co.in" target="_blank" rel="noopener">ebookmela.co.in</a>.</p>
         </details>
         <details>
           <summary>Do I need an account?</summary>
-          <p>No. You can browse, read, listen and watch without an account. An optional account, where available, only syncs your bookmarks and collections across devices.</p>
+          <p>No. You can browse, read, listen and watch without an account. Bookmarks and history are kept on your device.</p>
+        </details>
+        <details>
+          <summary>Does audio keep playing in the background?</summary>
+          <p>Yes — audiobooks and recordings support background playback, so you can keep listening while using other apps.</p>
         </details>
         <details>
           <summary>Where does the content come from?</summary>
-          <p>From the Internet Archive (archive.org), requested directly from their servers. LibraVault focuses on public-domain and openly licensed material; each item's licence is shown on its archive.org page.</p>
+          <p>From the Internet Archive (archive.org), requested directly from their servers. LibraVault focuses on public-domain and openly licensed material; each item's licence is shown in its details and on its archive.org page.</p>
         </details>
         <details>
           <summary>How is my data handled?</summary>
           <p>Bookmarks, collections and history are stored on your device. Full details are in the <a href="privacy.html">LibraVault Privacy Policy</a>.</p>
         </details>
       </div>
-      <div class="hero-cta" style="margin-top:34px">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="currentColor" stroke="none"/></svg> Get it on Google Play</a>
-        <a class="btn btn-ghost" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open LibraVault on the web ↗</a>
-        <a class="btn btn-ghost" href="../../contact.html">Contact &amp; support</a>
-      </div>
     </div>
   </section>
-<p style="text-align:center;margin:2rem 0"><a href="updates.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-3px"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9.5 12h5M9.5 16h5"/></svg> View update timeline →</a></p>
+
+  <!-- Final CTA -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="final-cta">
+        <h2>Your free library is waiting</h2>
+        <p>Thousands of classic books, audiobooks and films — free on Google Play, no account needed.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.archivemela.kvmzql" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="currentColor" stroke="none"/></svg> Get it on Google Play</a>
+          <a class="btn btn-ghost" href="https://ebookmela.co.in" target="_blank" rel="noopener">Open web version ↗</a>
+        </div>
+      </div>
+      <p style="text-align:center;margin:2rem 0 0"><a href="updates.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-3px"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9.5 12h5M9.5 16h5"/></svg> View update timeline →</a></p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
