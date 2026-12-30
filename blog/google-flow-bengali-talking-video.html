@@ -88,7 +88,7 @@
     </figure>
   </div>
   <div class="post-layout">
-    <aside class="toc-sidebar">
+    <aside class="toc-sidebar" data-auto-toc="sidebar">
       <nav class="toc" aria-label="সূচিপত্র">
         <h2>এই গাইডে যা যা আছে</h2>
       <ol>
@@ -108,9 +108,9 @@
       </ol>
       </nav>
     </aside>
-  <article class="prose">
+  <article class="prose" data-auto-toc="article">
 
-    <details class="toc toc-mobile">
+    <details class="toc toc-mobile" data-auto-toc="mobile">
       <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>এই গাইডে যা যা আছে</summary>
       <ol>
         <li><a href="#intro">Google Flow talking video আসলে কী</a></li>
@@ -316,7 +316,7 @@ no subtitles, no text.</code></pre>
       <li>AI content চিহ্নিত করা, phone-এ শেষবার চালিয়ে দেখা</li>
     </ul>
 
-    <h2>আরও tutorial</h2>
+    <h2 data-toc-ignore>আরও tutorial</h2>
     <div class="related-grid">
       <a class="related-card" href="remove-bg-photopea-thumbnail.html"><strong>remove.bg ও Photopea দিয়ে thumbnail বানানো</strong><span>Professional YouTube thumbnail — background সরানো থেকে final design পর্যন্ত।</span></a>
       <a class="related-card" href="android-app-play-store-publish.html"><strong>Android app Play Store-এ publish করার ধাপ</strong><span>Keystore ও signed AAB থেকে listing আর review submission পর্যন্ত।</span></a>
@@ -355,20 +355,6 @@ no subtitles, no text.</code></pre>
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.toc-sidebar .toc a[href^="#"]'));
-  if(!links.length||!('IntersectionObserver' in window))return;
-  var map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
-  function setActive(id){links.forEach(function(a){a.classList.toggle('active',a===map[id]);});}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
-  },{rootMargin:'-15% 0px -70% 0px',threshold:0});
-  heads.forEach(function(h){io.observe(h);});
-  if(heads.length)setActive(heads[0].id);
-})();
-</script>
+<script src="../assets/toc.js?v=1" defer></script>
 </body>
 </html>
