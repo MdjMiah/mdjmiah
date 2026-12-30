@@ -88,17 +88,32 @@ onAuthStateChanged(auth, async (user) => {
 
 // Admin gate: the private vault is admin-only in the rules, so a successful
 // read proves this account is allowlisted. Permission-denied = not admin yet.
+function withTimeout(promise, ms, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => {
+      const e = new Error(label + " timed out. Check your internet connection and tap Check again.");
+      e.code = "timeout";
+      reject(e);
+    }, ms)),
+  ]);
+}
+
 async function checkAccess(user) {
   let lastErr = null;
+  const loadText = document.querySelector("#view-loading p, #view-loading .loading-text");
   // Rules changes can take a minute to propagate, and a token issued before
   // the rules publish may be cached — force-refresh the token and retry.
-  for (let attempt = 0; attempt < 4; attempt++) {
+  // Every step has a hard timeout so the loading screen can never hang.
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      await user.getIdToken(true);
+      if (loadText) loadText.textContent = attempt === 0
+        ? "Checking admin access..." : "Still checking... retry " + attempt + " of 2";
+      await withTimeout(user.getIdToken(true), 10000, "Sign-in check");
       // Probe with a get on a non-existent admin-only doc (allowed for admin,
       // returns "not exists"), then confirm list access too.
-      await getDoc(doc(db, "vaultProjects", "access-probe-check"));
-      await getDocs(query(collection(db, "vaultProjects"), limit(1)));
+      await withTimeout(getDoc(doc(db, "vaultProjects", "access-probe-check")), 10000, "Database check");
+      await withTimeout(getDocs(query(collection(db, "vaultProjects"), limit(1))), 10000, "Database check");
       $("#side-user").textContent = user.email || user.uid;
       showView("app");
       switchSection("dashboard");
@@ -106,7 +121,7 @@ async function checkAccess(user) {
     } catch (err) {
       lastErr = err;
       if (err?.code !== "permission-denied") break;
-      await new Promise((r) => setTimeout(r, 4000));
+      await new Promise((r) => setTimeout(r, 2500));
     }
   }
   $("#denied-email").textContent = user.email || "—";
