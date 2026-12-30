@@ -1,3 +1,9 @@
+# Admin panel: serve the SPA shell for /admin and /admin/ (200 rewrite,
+# URL stays /admin/). Without this, /admin/ can 404 on Pages even though
+# admin/index.html exists. Login-gated client-side; noindex via _headers.
+/admin  /admin/index.html  200
+/admin/  /admin/index.html  200
+
 # Plan/content/config files live in the repo but must never be served publicly.
 # NOTE: Cloudflare Pages does NOT support 404 rewrites in _redirects
 # (only 301/302/303/307/308 redirects and 200 proxying), so block with
