@@ -39,6 +39,27 @@
 .related-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;text-decoration:none;color:inherit}
 .related-card strong{display:block;margin-bottom:6px}
 .related-card span{color:var(--muted);font-size:.92rem}
+
+.post-layout{max-width:1180px;margin:0 auto;padding:0 22px}
+.post-layout .prose{max-width:780px;padding:30px 0 72px;margin:0 auto}
+.toc-sidebar{display:none}
+.toc-mobile{margin:6px 0 26px}
+.toc-mobile summary{cursor:pointer;font-weight:750;list-style:none;display:flex;align-items:center;gap:10px}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary svg{flex:none;color:var(--accent)}
+.prose h2[id]{scroll-margin-top:96px}
+@media(min-width:1024px){
+.post-layout{display:grid;grid-template-columns:280px minmax(0,780px);gap:48px;justify-content:center;align-items:start}
+.post-layout .prose{margin:0}
+.toc-mobile{display:none}
+.toc-sidebar{display:block;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow-y:auto;padding:30px 4px 30px 0;scrollbar-width:thin}
+.toc-sidebar .toc{margin:0}
+.toc-sidebar .toc ol{margin-left:18px}
+.toc-sidebar .toc li{margin:2px 0}
+.toc-sidebar .toc a{display:block;padding:6px 10px;border-radius:9px;color:var(--muted);font-weight:600;font-size:.94rem;line-height:1.45}
+.toc-sidebar .toc a:hover{color:var(--accent);text-decoration:none;background:var(--surface-2)}
+.toc-sidebar .toc a.active{color:var(--accent);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
+}
 </style>
 </head>
 <body>
@@ -66,10 +87,10 @@
       <figcaption>Google Flow (Veo) দিয়ে Bengali talking-head video — এই গাইডে পুরো workflow ধাপে ধাপে দেখানো হয়েছে।</figcaption>
     </figure>
   </div>
-  <article class="wrap prose">
-
-    <nav class="toc" aria-label="সূচিপত্র">
-      <h2>এই গাইডে যা যা আছে</h2>
+  <div class="post-layout">
+    <aside class="toc-sidebar">
+      <nav class="toc" aria-label="সূচিপত্র">
+        <h2>এই গাইডে যা যা আছে</h2>
       <ol>
         <li><a href="#intro">Google Flow talking video আসলে কী</a></li>
         <li><a href="#requirements">শুরু করার আগে যা লাগবে</a></li>
@@ -85,7 +106,28 @@
         <li><a href="#faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</a></li>
         <li><a href="#checklist">শেষ checklist</a></li>
       </ol>
-    </nav>
+      </nav>
+    </aside>
+  <article class="prose">
+
+    <details class="toc toc-mobile">
+      <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>এই গাইডে যা যা আছে</summary>
+      <ol>
+        <li><a href="#intro">Google Flow talking video আসলে কী</a></li>
+        <li><a href="#requirements">শুরু করার আগে যা লাগবে</a></li>
+        <li><a href="#script">ধাপ ১: Script লেখা</a></li>
+        <li><a href="#character">ধাপ ২: Character ও scene-এর ছবি</a></li>
+        <li><a href="#flow-setup">ধাপ ৩: Flow project setup</a></li>
+        <li><a href="#prompt">ধাপ ৪: Talking-head prompt-এর গঠন</a></li>
+        <li><a href="#generate">ধাপ ৫: Generate ও যাচাই</a></li>
+        <li><a href="#edit">ধাপ ৬: Editing ও export</a></li>
+        <li><a href="#thumbnail">ধাপ ৭: Thumbnail, title ও upload</a></li>
+        <li><a href="#templates">Copy-paste prompt template</a></li>
+        <li><a href="#mistakes">সাধারণ ভুল ও সমাধান</a></li>
+        <li><a href="#faq">প্রায়ই জিজ্ঞাসা করা প্রশ্ন (FAQ)</a></li>
+        <li><a href="#checklist">শেষ checklist</a></li>
+      </ol>
+    </details>
 
     <h2 id="intro">Google Flow talking video আসলে কী</h2>
     <p>Google Flow হলো Google-এর AI video তৈরির studio, যার ভেতরে Veo model দিয়ে video generate হয়। এর সবচেয়ে কাজের দিক হলো — prompt-এ dialogue লিখে দিলে চরিত্র নিজেই সেই dialogue বলে, মুখের নড়াচড়া (lip-sync) কথার সঙ্গে মেলে, এমনকি পেছনের শব্দ আর পরিবেশও তৈরি হয়ে আসে। অর্থাৎ আলাদা করে voice record, dub বা lip-sync edit — কিছুই লাগে না।</p>
@@ -281,6 +323,7 @@ no subtitles, no text.</code></pre>
     </div>
     <div class="notice">এই গাইড কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, আমার তৈরি <a href="../apps/">apps ও project</a> ঘুরে আসুন, অথবা website/app নিয়ে কথা বলতে <a href="../contact.html">যোগাযোগ করুন</a>।</div>
   </article>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -312,5 +355,20 @@ no subtitles, no text.</code></pre>
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc-sidebar .toc a[href^="#"]'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function setActive(id){links.forEach(function(a){a.classList.toggle('active',a===map[id]);});}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+  },{rootMargin:'-15% 0px -70% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
+  if(heads.length)setActive(heads[0].id);
+})();
+</script>
 </body>
 </html>
