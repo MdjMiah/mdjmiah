@@ -89,17 +89,31 @@ onAuthStateChanged(auth, async (user) => {
 // Admin gate: the private vault is admin-only in the rules, so a successful
 // read proves this account is allowlisted. Permission-denied = not admin yet.
 async function checkAccess(user) {
-  try {
-    await getDocs(query(collection(db, "vaultProjects"), limit(1)));
-    $("#side-user").textContent = user.email || user.uid;
-    showView("app");
-    switchSection("dashboard");
-  } catch (err) {
-    $("#denied-email").textContent = user.email || "—";
-    $("#denied-uid").textContent = user.uid;
-    $("#denied-detail").textContent = explainError(err);
-    showView("denied");
+  let lastErr = null;
+  // Rules changes can take a minute to propagate, and a token issued before
+  // the rules publish may be cached — force-refresh the token and retry.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await user.getIdToken(true);
+      // Probe with a get on a non-existent admin-only doc (allowed for admin,
+      // returns "not exists"), then confirm list access too.
+      await getDoc(doc(db, "vaultProjects", "__access_probe__"));
+      await getDocs(query(collection(db, "vaultProjects"), limit(1)));
+      $("#side-user").textContent = user.email || user.uid;
+      showView("app");
+      switchSection("dashboard");
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (err?.code !== "permission-denied") break;
+      await new Promise((r) => setTimeout(r, 4000));
+    }
   }
+  $("#denied-email").textContent = user.email || "—";
+  $("#denied-uid").textContent = user.uid;
+  $("#denied-detail").textContent =
+    explainError(lastErr) + (lastErr?.code ? ` (Error code: ${lastErr.code})` : "");
+  showView("denied");
 }
 
 $("#btn-signin").addEventListener("click", async () => {
