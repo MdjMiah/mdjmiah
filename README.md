@@ -1,64 +1,88 @@
 # MdjMiah — Developer Hub
 
-MdjMiah-এর developer hub site: public tutorial blog + সব app-এর page (privacy policyসহ) এক জায়গায়, ভবিষ্যতে login-সুরক্ষিত private Developer Record Vault। সম্পূর্ণ ০ খরচে Cloudflare Pages-এ deploy হয়। Repo private।
+MdjMiah-এর developer hub: public tutorial blog + সব app-এর page (privacy policy ও
+Updates timelineসহ) এক জায়গায়, সঙ্গে login-সুরক্ষিত admin panel ও private
+Developer Record Vault। Hosting Cloudflare Pages (static, খরচ ০), backend
+**Firebase project `mdjmiahdev`** (Auth + Firestore, Spark/free plan)।
+Live: https://mdjmiah.pages.dev
 
-## Project plan
+> ⚠️ Repo visibility: `MdjMiah/mdjmiah` বর্তমানে **Public** (transfer-এর পর)।
+> Private করা / sanitize করে Public রাখা / যেমন আছে রাখা — মালিকের সিদ্ধান্ত pending।
+> Repo-তে কোনো password, token বা secret কখনো রাখা যাবে না। Firebase web config
+> (`assets/firebase-config.js`) public config, secret নয় — আসল পাহারা Firestore Rules।
 
-পুরো plan এই repo-তেই রাখা আছে — [`docs/plan/`](docs/plan/):
+## Architecture (সংক্ষেপে)
 
-| File | বিষয় |
-|---|---|
-| [`docs/plan/01-architecture.md`](docs/plan/01-architecture.md) | Technical architecture — Cloudflare Pages/D1/Access, free-tier সীমা, security নিয়ম |
-| [`docs/plan/02-features-data-model.md`](docs/plan/02-features-data-model.md) | Feature design, Vault data model, admin ও Muse API |
-| [`docs/plan/03-content-roadmap.md`](docs/plan/03-content-roadmap.md) | Content system, publishing workflow, monetization ও roadmap |
+- **Public page static HTML** — SEO ও speed-এর ভিত্তি, visitor Firestore quota খায় না।
+- **Firestore** = admin panel, private vault, draft/published content-এর store।
+- **Publish flow:** admin-এ publish → snapshot export → static HTML + sitemap
+  regenerate → push → Cloudflare auto-deploy → live verify → ✅ report।
+  Publish সবসময় মালিকের OK-র পর।
+- **Admin:** `/admin/` — Google sign-in, শুধু মালিকের UID allowlist
+  (`firestore.rules`-এ)। অন্য কেউ sign-in করলেও সব data deny।
+- **Vault:** শুধু pointer (কোন secret কোথায় আছে), value কখনো নয়।
+- বিস্তারিত: [`docs/plan/`](docs/plan/) — site-এ public serve হয় না
+  (`_redirects` block + `_headers` noindex), কিন্তু repo Public থাকলে GitHub-এ দেখা যায়।
 
-> ⚠️ `docs/` folder repo-তে থাকলেও site-এ public serve হয় না — `_redirects` দিয়ে `/docs/*`, `/content/*` ও `/README.md` block করা আছে (Cloudflare Pages-এ 404 rewrite চলে না, তাই `/404.html`-এ 302 redirect) এবং `_headers`-এ `noindex` দেওয়া। Deploy-এর পর যাচাই করতে হবে `https://mdjmiah.pages.dev/docs/plan/01-architecture.md` খুললে plan-এর লেখা না এসে 404 page আসে কিনা।
+## Owner console setup (একবার, এই order-এ)
 
-### Phase-গুলো
+1. Firebase Console → project **`mdjmiahdev`** খুলুন।
+2. **Authentication → Get started → Sign-in method → Google → Enable** (support email বেছে Save)।
+   Email/Password ও Anonymous **enable করবেন না**।
+3. **Authentication → Settings → Authorized domains**-এ যোগ করুন:
+   `mdjmiah.pages.dev` (localhost default থাকে; custom domain নিলে সেটা + `www` পরে,
+   domain live করার **আগে**)।
+4. **Firestore Database → Create database → Production mode**, location
+   **India (`asia-south1`, Mumbai)** — location একবারই বেছে নেওয়া যায়, পরে বদলানো যায় না।
+5. Site deploy-এর পর `/admin/`-এ নিজের Google account দিয়ে একবার sign-in করুন।
+   তারপর Console → **Authentication → Users** থেকে নিজের **User UID** copy করুন।
+6. `firestore.rules`-এ `REPLACE_WITH_ADMIN_UID` বদলে সেই UID বসান, তারপর
+   Console → **Firestore → Rules**-এ পুরো file paste করে **Publish** করুন
+   (অথবা Firebase CLI: `firebase deploy --only firestore:rules`)।
+   UID বসানোর আগে কেউই write/private-read পারবে না — এটা ইচ্ছাকৃত।
+7. যাচাই: incognito-তে `/admin/` খুলে অন্য account দিয়ে sign-in করলে
+   Access denied আসতে হবে; vault/draft কোনোভাবেই public পড়া যাবে না।
 
-- **Phase 1 — MVP (বর্তমান):** Public site — home, tutorial blog (search/filterসহ), apps তালিকা, প্রতিটা app-এর page ও privacy policy, about/contact/privacy, sitemap/robots/404। Build step ছাড়া সরাসরি HTML/CSS/JS, Cloudflare Pages-এ deploy। খরচ ০।
-- **Phase 2 — Private Vault:** Login-সুরক্ষিত Developer Record Vault (`/vault/*`) — Cloudflare Access দিয়ে login, record Cloudflare D1 database-এ, Pages Functions API দিয়ে। Vault data কখনো static bundle-এ যাবে না। সঙ্গে admin panel ও Muse API (chat থেকে record update/blog draft)। বিস্তারিত plan-এর architecture ও data-model অংশে।
-- **Phase 3 — Growth:** ২০–৩০ tutorial post, series page, custom domain ও AdSense সিদ্ধান্ত, newsletter, English content পরীক্ষা, প্রয়োজনে R2-তে ছবি। খরচ তখনো ০ (custom domain নিলে বছরে ~$10–15 একমাত্র সম্ভাব্য খরচ)।
+## Domain connect checklist (custom domain নিলে)
+
+সব একবারেই ঠিকঠাক live হতে হবে, আধা-ভাঙা অবস্থা নয়:
+
+1. Domain কেনা/বাছাই — মালিকের সিদ্ধান্ত (AdSense চাইলে custom domain লাগবে)।
+2. Firebase Auth authorized domains-এ custom domain + `www` **আগে** যোগ করা,
+   যাতে switch-এর মুহূর্তে admin login না ভাঙে।
+3. Cloudflare Pages → Custom domains-এ domain যোগ, DNS + HTTPS active যাচাই,
+   `www` ↔ apex redirect ঠিক করা।
+4. একই release-এ সব page-এর canonical/OG URL, `sitemap.xml`, `robots.txt`
+   নতুন domain-এ বদলানো; পুরনো `mdjmiah.pages.dev` URL ঠিকমতো redirect/canonical।
+5. Switch-এর পর full live check: প্রতিটা route, app page, updates, privacy,
+   blog, admin login, Firestore read, mobile + desktop, কোনো broken link/dead end নয়।
+6. Switch/publish শুধু মালিকের explicit OK-র পর, শেষে ✅ report (version + live URL)।
 
 ## Site structure
 
 ```
 index.html                  ← Home
-blog/
-  index.html                ← Tutorial তালিকা (search + category filter)
-  <slug>.html               ← প্রতিটা tutorial post
-apps/
-  index.html                ← সব app-এর তালিকা
-  libravault/
-    index.html              ← App page
-    privacy.html            ← App-এর privacy policy (Play Store URL)
-about.html / contact.html / privacy.html / 404.html
-assets/style.css, assets/app.js
-assets/home.css, assets/home.js   ← শুধু home page-এর design ও tutorial search/filter
+blog/                       ← Tutorial তালিকা + প্রতিটা post (<slug>.html)
+apps/                       ← App directory; প্রতিটা app-এর index/updates/privacy
+admin/                      ← Admin panel (login-gated, noindex)
+assets/                     ← style.css, app.js, firebase-config.js (public config)
+content/seed.json           ← Firestore seed (apps/updates/tutorials, idempotent slug)
+firestore.rules             ← Firestore security rules (site-এ serve হয় না)
+firebase.json               ← শুধু rules deploy-এর জন্য, hosting নয়
 sitemap.xml, robots.txt, _headers, _redirects
 docs/plan/                  ← Project plan (public serve হয় না)
 ```
 
-## নতুন app page যোগ করা
-
-1. `apps/<app-slug>/` folder বানান, ভেতরে `index.html` (app page) ও `privacy.html` (privacy policy) রাখুন। নমুনা হিসেবে `apps/libravault/` copy করে লেখা বদলে নিন — path-গুলো `../../assets/...` ঠিক থাকবে।
-2. `apps/index.html`-এ নতুন app-এর card যোগ করুন; চাইলে home page-এর (`index.html`) apps section-এও।
-3. `sitemap.xml`-এ নতুন URL দুটো যোগ করুন।
-4. Push করুন — Cloudflare Pages নিজে থেকে deploy করবে। Play Store/AdMob-এ privacy URL হিসেবে দিন `https://mdjmiah.pages.dev/apps/<app-slug>/privacy.html`।
-
-## নতুন tutorial post যোগ করা
-
-1. `blog/<slug>.html` file বানান — বিদ্যমান যেকোনো post copy করে title, description, canonical/OG URL আর body বদলে নিন।
-2. `blog/index.html`-এর grid-এ নতুন card যোগ করুন: `data-cat` (category slug: `ai-video` / `android` / `technology` / `web`) আর `data-search`-এ খোঁজার শব্দগুলো দিন, যাতে search/filter-এ পাওয়া যায়। নতুন category হলে chips-এ বাটনও যোগ করুন।
-3. `sitemap.xml`-এ post-এর URL যোগ করুন।
-4. Push করুন — কয়েক মিনিটে live। Video থাকলে YouTube embed ব্যবহার করুন, video file repo-তে নয়।
-
 ## Deploy
 
-Cloudflare Pages project-এ এই repo connect করে output directory হিসেবে repo root (`/`) দিন; build command লাগবে না (static site)। প্রতিটা push-এ auto deploy।
+Cloudflare Pages-এ repo connect, output directory repo root (`/`), build command
+নেই (static site)। প্রতিটা push-এ auto deploy — **push/publish মালিকের OK ছাড়া নয়**,
+আর publish-এর আগে প্রতিটা page/device check করে ✅ report দিতে হবে।
 
 ## সতর্কতা
 
-- Contact email হিসেবে এখন Play Console account-এর email-টাই public page-এ আছে (`contact.html` ও `apps/libravault/privacy.html`) — আলাদা support email ব্যবহার করা হবে কিনা, submit-এর আগে সিদ্ধান্ত নিতে হবে।
-- কোনো password, token বা secret এই repo-তে রাখা যাবে না — Vault-এও নয়, শুধু "কোথায় আছে" সেই নির্দেশনা (plan-এর security নিয়ম)।
-- Domain বদলালে সব page-এর canonical/OG URL, `sitemap.xml` আর `robots.txt`-এর ঠিকানা একসঙ্গে বদলাতে হবে।
+- কোনো password/token/key repo-তে বা vault-এ নয় — শুধু "কোথায় আছে" pointer।
+- Service-account key কখনো frontend/repo/chat-এ নয়।
+- Media upload: Firebase free (Spark) plan-এ Storage নেই — ছবি static asset /
+  image URL; সরাসরি upload চাইলে Cloudflare R2 বা Blaze, মালিকের সিদ্ধান্ত।
+- Domain বদলালে উপরের checklist পুরোটা একসঙ্গে করতে হবে।
