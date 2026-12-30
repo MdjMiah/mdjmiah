@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 
-# Private developer vault (Phase 2) — never index
+# Admin panel + private developer vault — never index
+Disallow: /admin/
 Disallow: /vault/
 Disallow: /api/vault/
 
