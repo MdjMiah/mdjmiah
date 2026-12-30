@@ -1,10 +1,12 @@
-# Plan/content files live in the repo but must never be served publicly.
+# Plan/content/config files live in the repo but must never be served publicly.
 # NOTE: Cloudflare Pages does NOT support 404 rewrites in _redirects
 # (only 301/302/303/307/308 redirects and 200 proxying), so block with
 # a 302 to the 404 page instead. Redirects beat static assets on Pages.
 /docs  /404.html  302
 /content  /404.html  302
 /README.md  /404.html  302
+/firestore.rules  /404.html  302
+/firebase.json  /404.html  302
 /docs/*  /404.html  302
 /content/*  /404.html  302
 /.tools/*  /404.html  302
