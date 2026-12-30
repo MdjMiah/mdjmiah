@@ -50,7 +50,14 @@
   .app-id h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
   .app-id .byline{color:var(--muted);font-weight:600;margin-top:4px}
   .app-hero .tagline{font-size:1.16rem;color:var(--muted);max-width:620px}
-  .status-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;align-items:center}
+  .status-row{display:flex;gap:6px;flex-wrap:nowrap;margin-top:20px;align-items:center}
+  .status-row .badge,.status-row .tag{white-space:nowrap;padding:4px 9px;font-size:.74rem}
+  .app-hero .hero-cta{flex-wrap:nowrap;gap:10px}
+  .app-hero .hero-cta .btn{white-space:nowrap;padding:12px 18px;font-size:.94rem}
+  @media(max-width:860px){
+    .status-row{flex-wrap:wrap}
+    .app-hero .hero-cta{flex-wrap:wrap}
+  }
   .hero-note{margin-top:16px;font-size:.92rem;color:var(--muted)}
   .trust-points{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
   .trust-points li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
@@ -72,6 +79,20 @@
   .shot a:hover img{transform:scale(1.03)}
   .shot h3{margin-top:14px;font-size:1rem}
   .shot p{color:var(--muted);font-size:.88rem;margin-top:4px}
+  /* Interface & design previews */
+  .ui-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:980px){.ui-gallery{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.ui-gallery{grid-template-columns:1fr}}
+  .ui-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px;box-shadow:var(--shadow);margin:0}
+  .ui-card a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--bg-soft)}
+  .ui-card img{width:100%;height:auto;display:block;aspect-ratio:900/502;object-fit:cover;object-position:top;transition:transform .25s ease}
+  .ui-card a:hover img{transform:scale(1.04)}
+  .ui-card h3{margin-top:14px;font-size:1rem}
+  .ui-card p{color:var(--muted);font-size:.88rem;margin-top:4px}
+  .ui-tag{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:3px 10px}
   /* How it works */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
   .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
@@ -205,6 +226,68 @@
           <a href="../../assets/libravault/05-cinema-video.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/05-cinema-video.webp" alt="LibraVault cinema video player screen" width="540" height="960" loading="lazy"></a>
           <h3>Cinema</h3>
           <p>Classic films, ready to watch.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interface & design previews -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Interface &amp; design</h2>
+          <p>Design previews of the LibraVault web and app experience — the look and layout behind the product. These are UI design previews, not live screenshots; tap any image to see it full size.</p>
+        </div>
+      </div>
+      <div class="ui-gallery">
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-web_explore_home.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-web_explore_home.webp" alt="LibraVault web explore home UI design preview with hero spotlight, trending books and cinema classics" width="900" height="502" loading="lazy"></a>
+          <h3>Web explore home</h3>
+          <p>Sidebar navigation with a hero spotlight, trending books, classic audiobooks and cinema rows.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-web_book_details.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-web_book_details.webp" alt="LibraVault book details UI design preview showing cover, read button and file formats" width="900" height="502" loading="lazy"></a>
+          <h3>Book details</h3>
+          <p>Cover, licence and format choices — read, download, save or share from one clear page.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-web_book_reader.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-web_book_reader.webp" alt="LibraVault book reader UI design preview with open-book sepia reading view" width="900" height="502" loading="lazy"></a>
+          <h3>Book reader</h3>
+          <p>An open-book reading view with dark, sepia and parchment themes and zoom controls.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-web_audio_player.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-web_audio_player.webp" alt="LibraVault audio player UI design preview with vinyl artwork and chapter track list" width="900" height="502" loading="lazy"></a>
+          <h3>Audio player</h3>
+          <p>Now-playing view with chapter tracks, playback speed and a sleep timer.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-web_video_watch.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-web_video_watch.webp" alt="LibraVault video watch UI design preview with player and up-next list" width="900" height="502" loading="lazy"></a>
+          <h3>Video watch</h3>
+          <p>Cinema player with quality and speed controls and an up-next queue.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-web_creator_library.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-web_creator_library.webp" alt="LibraVault creator library UI design preview showing a creator page with works grid" width="900" height="502" loading="lazy"></a>
+          <h3>Creator library</h3>
+          <p>Creator pages that gather books, audio, video and images in one library.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-fullpage_mobile_light.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-fullpage_mobile_light.webp" alt="LibraVault mobile UI design previews in dark explore, dark video watch and light parchment themes" width="900" height="502" loading="lazy"></a>
+          <h3>Mobile themes</h3>
+          <p>Mobile explore and video views in dark mode, plus a light parchment theme.</p>
+          <span class="ui-tag">UI design preview</span>
+        </figure>
+        <figure class="ui-card">
+          <a href="../../assets/libravault/ui-fullpage_search_hubs.webp" target="_blank" rel="noopener"><img src="../../assets/libravault/ui-fullpage_search_hubs.webp" alt="LibraVault search and browse UI design preview with category filters and results grid" width="900" height="1342" loading="lazy"></a>
+          <h3>Search &amp; browse hubs</h3>
+          <p>One search across books, audio, video and images, with category, year, language and format filters.</p>
+          <span class="ui-tag">UI design preview</span>
         </figure>
       </div>
     </div>
