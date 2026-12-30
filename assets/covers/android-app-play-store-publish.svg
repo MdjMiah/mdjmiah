@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">Publish an Android app on Google Play — MdjMiah guide cover</title><desc id="d">Phone with Play Store listing UI and publishing checklist</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b1a"/><stop offset=".55" stop-color="#101731"/><stop offset="1" stop-color="#0a1430"/></linearGradient>
+<linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".52" stop-color="#6366f1"/><stop offset="1" stop-color="#22c55e"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2450"/><stop offset="1" stop-color="#111836"/></linearGradient>
+<radialGradient id="glowA"><stop offset="0" stop-color="#6366f1" stop-opacity=".55"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB"><stop offset="0" stop-color="#22c55e" stop-opacity=".45"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff" opacity=".10"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="1050" cy="40" r="360" fill="url(#glowA)"/><circle cx="60" cy="610" r="330" fill="url(#glowB)"/>
+<rect x="0" y="0" width="1200" height="8" fill="url(#grad)"/>
+<g font-family='Segoe UI,Arial,sans-serif'><rect x="64" y="32" width="46" height="46" rx="13" fill="url(#grad)"/>
+<text x="87" y="64" font-size="27" font-weight="800" fill="#fff" text-anchor="middle">M</text>
+<text x="124" y="62" font-size="21" font-weight="700" letter-spacing="3" fill="#aeb8e8">MdjMiah  ·  GUIDE</text></g><g font-family='Segoe UI,Arial,sans-serif'><rect x="64" y="112" width="226" height="38" rx="19" fill="#1a2150" stroke="#39458a"/>
+<circle cx="86" cy="131" r="5" fill="url(#grad)"/><text x="102" y="138" font-size="18" font-weight="700" fill="#cdd6ff">ANDROID GUIDE</text></g><g font-family='Segoe UI,Arial,sans-serif'><text x="64" y="228" font-size="56" font-weight="900" letter-spacing="-1" fill="#f4f6ff">Publish Your App</text><text x="64" y="294" font-size="56" font-weight="900" letter-spacing="-1" fill="url(#grad)">on Google Play</text><text x="64" y="376" font-size="24" fill="#aeb8e8">Keystore to review, step by step</text></g><g font-family='Segoe UI,Arial,sans-serif'><rect x="64" y="540" width="356" height="46" rx="23" fill="url(#grad)"/>
+<text x="242" y="570" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">Signed AAB  ·  Listing  ·  Review</text></g>
+<g filter="url(#soft)"><rect x="612" y="58" width="300" height="514" rx="42" fill="#0d1330" stroke="#39458a" stroke-width="3"/></g>
+<rect x="630" y="82" width="264" height="466" rx="30" fill="#f6f8ff"/>
+<rect x="716" y="70" width="92" height="18" rx="9" fill="#0d1330"/>
+<g font-family='Segoe UI,Arial,sans-serif'><text x="652" y="126" font-size="19" font-weight="800" fill="#141c44">Google Play</text>
+<rect x="652" y="142" width="220" height="34" rx="17" fill="#e6eaff"/><circle cx="674" cy="159" r="8" fill="none" stroke="#6366f1" stroke-width="3"/><path d="M680 165l7 7" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+<rect x="652" y="198" width="84" height="84" rx="22" fill="url(#grad)"/>
+<path d="M688 218l34 22-34 22Z" fill="#fff"/>
+<text x="752" y="226" font-size="23" font-weight="900" fill="#141c44">Your App</text>
+<text x="752" y="252" font-size="16" fill="#5b6690">MdjMiah</text>
+<text x="752" y="276" font-size="15" fill="#5b6690">Contains ads</text>
+<rect x="652" y="300" width="220" height="44" rx="22" fill="#16a34a"/>
+<text x="762" y="329" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">Install</text></g><path d="M662 368l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#f59e0b"/><path d="M696 368l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#f59e0b"/><path d="M730 368l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#f59e0b"/><path d="M764 368l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#f59e0b"/><path d="M798 368l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#f59e0b"/><g font-family='Segoe UI,Arial,sans-serif'><text x="846" y="386" font-size="17" font-weight="800" fill="#141c44">4.8</text>
+<rect x="652" y="412" width="104" height="92" rx="14" fill="#dbeafe"/><rect x="768" y="412" width="104" height="92" rx="14" fill="#ede9fe"/>
+<circle cx="704" cy="448" r="20" fill="url(#grad)"/><rect x="788" y="434" width="64" height="10" rx="5" fill="#a5b4fc"/><rect x="788" y="456" width="46" height="10" rx="5" fill="#c7d2fe"/>
+<text x="652" y="536" font-size="15" fill="#5b6690">About this app  ·  Privacy policy</text></g>
+<g filter="url(#soft)"><rect x="884" y="150" width="252" height="300" rx="24" fill="url(#panel)" stroke="#39458a"/></g>
+<g font-family='Segoe UI,Arial,sans-serif'><text x="912" y="198" font-size="22" font-weight="900" fill="#f4f6ff">Release checklist</text></g><g font-family='Segoe UI,Arial,sans-serif'><circle cx="930" cy="228" r="13" fill="url(#grad)"/><path d="M924 228l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="234" font-size="18" fill="#dbe2ff">Upload keystore</text></g><g font-family='Segoe UI,Arial,sans-serif'><circle cx="930" cy="272" r="13" fill="url(#grad)"/><path d="M924 272l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="278" font-size="18" fill="#dbe2ff">Signed AAB</text></g><g font-family='Segoe UI,Arial,sans-serif'><circle cx="930" cy="316" r="13" fill="url(#grad)"/><path d="M924 316l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="322" font-size="18" fill="#dbe2ff">Store listing</text></g><g font-family='Segoe UI,Arial,sans-serif'><circle cx="930" cy="360" r="13" fill="url(#grad)"/><path d="M924 360l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="366" font-size="18" fill="#dbe2ff">Privacy policy</text></g><g font-family='Segoe UI,Arial,sans-serif'><circle cx="930" cy="404" r="13" fill="url(#grad)"/><path d="M924 404l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="410" font-size="18" fill="#dbe2ff">Submit review</text></g></svg>
