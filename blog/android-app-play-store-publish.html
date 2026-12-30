@@ -20,6 +20,33 @@
   .post-hero{margin:26px 0 6px}
   .post-hero img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--border);box-shadow:var(--shadow)}
   .post-hero figcaption{color:var(--muted);font-size:.88rem;margin-top:10px;text-align:center}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:26px 0}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ol{margin:0 0 0 20px}
+.toc li{margin:6px 0}
+.toc a{color:var(--accent);text-decoration:none;font-weight:600}
+.toc a:hover{text-decoration:underline}
+.post-layout{max-width:1180px;margin:0 auto;padding:0 22px}
+.post-layout .prose{max-width:780px;padding:30px 0 72px;margin:0 auto}
+.toc-sidebar{display:none}
+.toc-mobile{margin:6px 0 26px}
+.toc-mobile summary{cursor:pointer;font-weight:750;list-style:none;display:flex;align-items:center;gap:10px}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary svg{flex:none;color:var(--accent)}
+.prose h2[id]{scroll-margin-top:96px}
+@media(min-width:1024px){
+.post-layout{display:grid;grid-template-columns:280px minmax(0,780px);gap:48px;justify-content:center;align-items:start}
+.post-layout .prose{margin:0}
+.toc-mobile{display:none}
+.toc-sidebar{display:block;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow-y:auto;padding:30px 4px 30px 0;scrollbar-width:thin}
+.toc-sidebar .toc{margin:0}
+.toc-sidebar .toc ol{margin-left:18px}
+.toc-sidebar .toc li{margin:2px 0}
+.toc-sidebar .toc a{display:block;padding:6px 10px;border-radius:9px;color:var(--muted);font-weight:600;font-size:.94rem;line-height:1.45}
+.toc-sidebar .toc a:hover{color:var(--accent);text-decoration:none;background:var(--surface-2)}
+.toc-sidebar .toc a.active{color:var(--accent);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
+}
 </style>
 </head>
 <body>
@@ -47,20 +74,45 @@
       <img src="../assets/covers/android-app-play-store-publish.svg" alt="Google Play-এ app publish — keystore থেকে review পর্যন্ত" width="1200" height="630" loading="eager">
       <figcaption>Cover: phone-এ Play Store listing ও release checklist</figcaption>
     </figure>
-  <article class="wrap prose">
+  <div class="post-layout">
+    <aside class="toc-sidebar">
+      <nav class="toc" aria-label="সূচিপত্র">
+        <h2>এই গাইডে যা যা আছে</h2>
+      <ol>
+        <li><a href="#play-console-account">ধাপ ১: Play Console account</a></li>
+        <li><a href="#upload-keystore">ধাপ ২: Upload keystore</a></li>
+        <li><a href="#signed-aab">ধাপ ৩: Signed AAB build</a></li>
+        <li><a href="#store-listing">ধাপ ৪: Store listing ও privacy policy</a></li>
+        <li><a href="#declarations-submit">ধাপ ৫: Declarations ও submit</a></li>
+      </ol>
+      </nav>
+    </aside>
+  <article class="prose">
+
+    <details class="toc toc-mobile">
+      <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>এই গাইডে যা যা আছে</summary>
+      <ol>
+        <li><a href="#play-console-account">ধাপ ১: Play Console account</a></li>
+        <li><a href="#upload-keystore">ধাপ ২: Upload keystore</a></li>
+        <li><a href="#signed-aab">ধাপ ৩: Signed AAB build</a></li>
+        <li><a href="#store-listing">ধাপ ৪: Store listing ও privacy policy</a></li>
+        <li><a href="#declarations-submit">ধাপ ৫: Declarations ও submit</a></li>
+      </ol>
+    </details>
     <p>নিজের Android app Play Store-এ তোলা কঠিন নয়, তবে ধাপগুলো ঠিক ক্রমে করা জরুরি। LibraVault app-এর Play Store প্রস্তুতির অভিজ্ঞতা থেকে পুরো পথটা সাজিয়ে দিলাম (app-টি এখনো review-তে পাঠানো হয়নি)।</p>
-    <h2>ধাপ ১: Play Console account</h2>
+    <h2 id="play-console-account">ধাপ ১: Play Console account</h2>
     <p>Developer account খুলতে একবারের registration fee ও identity verification লাগে। Account পুরনো হলে closed testing-এর শর্ত সাধারণত লাগে না, নতুন personal account-এ ১২ জন tester নিয়ে ১৪ দিনের closed test লাগতে পারে — নিজের account-এর ক্ষেত্রে শর্তটা Play Console-এই যাচাই করে নিন, নিয়ম বদলাতে পারে।</p>
-    <h2>ধাপ ২: Upload keystore</h2>
+    <h2 id="upload-keystore">ধাপ ২: Upload keystore</h2>
     <p>Release build sign করার জন্য একটা upload keystore বানান (alias সাধারণত <code>upload</code>)। এই file আর তার password হারালে update দেওয়া কঠিন হয়ে যাবে (Play App Signing থাকলে upload key reset-এর আবেদন করতে হতে পারে) — নিরাপদে backup রাখুন, কারো সঙ্গে share করবেন না।</p>
-    <h2>ধাপ ৩: Signed AAB build</h2>
+    <h2 id="signed-aab">ধাপ ৩: Signed AAB build</h2>
     <p>Play Store APK নয়, <strong>AAB (Android App Bundle)</strong> নেয়। GitHub Actions দিয়ে build করলে keystore ও password GitHub Secrets-এ রাখুন, code-এ কখনো নয়। Target API level Play-এর বর্তমান নিয়ম অনুযায়ী রাখুন।</p>
-    <h2>ধাপ ৪: Store listing ও privacy policy</h2>
+    <h2 id="store-listing">ধাপ ৪: Store listing ও privacy policy</h2>
     <p>Title, short/full description, icon, feature graphic, screenshot সাজান। Play Store listing-এর জন্য <strong>privacy policy-র public URL লাগে</strong> — ads বা user data থাকলে তো বটেই — যেমন এই site-এ <a href="../apps/libravault/privacy.html">LibraVault-এর privacy policy</a> রাখা আছে।</p>
-    <h2>ধাপ ৫: Declarations ও submit</h2>
+    <h2 id="declarations-submit">ধাপ ৫: Declarations ও submit</h2>
     <p>Data safety form, content rating, target audience, ads declaration সৎভাবে পূরণ করুন। সব check করে তারপর review-তে submit করুন — approval-এর পরই app live হবে।</p>
     <div class="notice">এই tutorial-টা কাজে লাগলে <a href="./">আরও tutorial</a> দেখুন, অথবা <a href="../apps/">আমার apps</a> ঘুরে আসুন।</div>
   </article>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -92,5 +144,20 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc-sidebar .toc a[href^="#"]'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function setActive(id){links.forEach(function(a){a.classList.toggle('active',a===map[id]);});}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});
+  },{rootMargin:'-15% 0px -70% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
+  if(heads.length)setActive(heads[0].id);
+})();
+</script>
 </body>
 </html>
