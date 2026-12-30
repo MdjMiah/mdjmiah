@@ -4,9 +4,13 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://mdjmiahdev.firebaseapp.com https://www.google-analytics.com https://analytics.google.com; frame-src https://mdjmiahdev.firebaseapp.com https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'self'
 
 /assets/*
   Cache-Control: public, max-age=86400
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
 
 /docs/*
   X-Robots-Tag: noindex, nofollow
@@ -15,4 +19,10 @@
   X-Robots-Tag: noindex, nofollow
 
 /README.md
+  X-Robots-Tag: noindex, nofollow
+
+/firestore.rules
+  X-Robots-Tag: noindex, nofollow
+
+/firebase.json
   X-Robots-Tag: noindex, nofollow
