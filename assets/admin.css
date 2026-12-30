@@ -215,3 +215,50 @@ form.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
   .item{flex-direction:column}
   .login-card{padding:36px 24px}
 }
+
+/* ---------- Professional redesign v2 ---------- */
+body{background:
+  radial-gradient(1000px 520px at 8% -12%,rgba(99,102,241,.28),transparent 62%),
+  radial-gradient(900px 480px at 102% -6%,rgba(34,211,238,.18),transparent 60%),
+  radial-gradient(700px 500px at 50% 115%,rgba(8,145,178,.14),transparent 65%),
+  linear-gradient(180deg,#0d1120,#0a0d16)}
+.center-view{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:28px 16px}
+.login-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0)),#151b2c;
+  border-color:#2c3652;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800;color:var(--cyan);margin-bottom:10px}
+.loading-card{max-width:420px;padding:42px 36px 36px}
+.loading-card .login-sub{margin:6px 0 24px}
+.loading-card .spinner{width:52px;height:52px;border-width:5px;margin:0 auto 18px}
+.loading-text{font-weight:700;font-size:1rem}
+.loading-bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin:20px 0 4px}
+.loading-bar span{display:block;height:100%;width:42%;border-radius:99px;background:var(--grad);
+  animation:loadslide 1.25s ease-in-out infinite alternate}
+@keyframes loadslide{from{transform:translateX(-30%)}to{transform:translateX(165%)}}
+.login-features{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 2px}
+.login-features li{background:var(--accent-soft);border:1px solid rgba(129,140,248,.35);color:#c7d2fe;
+  padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
+.btn-google{border-radius:14px}
+.btn-google:hover{filter:none;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.setup-card{background:#101625}
+.shell{background:transparent}
+.sidebar{background:linear-gradient(180deg,rgba(24,30,50,.96),rgba(13,17,32,.98));width:276px;padding:26px 18px}
+.nav-item{padding:12px 14px;border-radius:12px}
+.nav-item.active{background:linear-gradient(90deg,rgba(99,102,241,.28),rgba(8,145,178,.16));
+  box-shadow:inset 3px 0 0 var(--cyan)}
+.topbar{padding:18px 30px}
+.topbar-title{flex:1;min-width:0}
+.topbar-title h1{flex:none}
+.topbar-title span{color:var(--muted);font-size:.86rem}
+.content{padding:32px 30px 48px}
+.stat-card,.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--surface);
+  border-color:#28324c;border-radius:18px}
+.stat-card{position:relative;overflow:hidden}
+.stat-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad)}
+.item{background:#101625;border-radius:16px}
+@media(max-width:880px){
+  .login-card{padding:34px 22px;border-radius:22px}
+  .loading-card{padding:36px 24px 30px}
+  .topbar-title span{display:none}
+  .content{padding:22px 16px 40px}
+  #btn-export{display:none}
+}
