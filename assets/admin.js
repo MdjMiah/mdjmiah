@@ -97,7 +97,7 @@ async function checkAccess(user) {
       await user.getIdToken(true);
       // Probe with a get on a non-existent admin-only doc (allowed for admin,
       // returns "not exists"), then confirm list access too.
-      await getDoc(doc(db, "vaultProjects", "__access_probe__"));
+      await getDoc(doc(db, "vaultProjects", "access-probe-check"));
       await getDocs(query(collection(db, "vaultProjects"), limit(1)));
       $("#side-user").textContent = user.email || user.uid;
       showView("app");
