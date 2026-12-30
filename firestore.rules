@@ -2,7 +2,7 @@ rules_version = '2';
 // MdjMiah Developer Hub — Firebase project: mdjmiahdev
 // ============================================================
 // OWNER ACTION REQUIRED BEFORE PUBLISHING THESE RULES:
-// Replace 'REPLACE_WITH_ADMIN_UID' below with the owner's Firebase Auth UID
+// Admin UID: owner Google account (set 2026-12-31).
 // (Firebase Console > Authentication > Users, after first Google sign-in
 // at /admin/). Until then NO ONE can write or read private data — by design.
 // Never put passwords/tokens/keys in Firestore; vault = pointers only.
@@ -12,7 +12,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid in ['REPLACE_WITH_ADMIN_UID']
+        && request.auth.uid in ['7IYfaE2yDLVzF79vCxmCym8EtUs2']
         && request.auth.token.email_verified == true
         && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
