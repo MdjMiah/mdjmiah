@@ -15,6 +15,34 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css?v=3">
 <script src="../../assets/app.js?v=3"></script>
+<style>
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:26px 0}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ol{margin:0 0 0 20px}
+.toc li{margin:6px 0}
+.toc a{color:var(--accent);text-decoration:none;font-weight:600}
+.toc a:hover{text-decoration:underline}
+.post-layout{max-width:1180px;margin:0 auto;padding:0 22px}
+.post-layout .prose{max-width:780px;padding:30px 0 72px;margin:0 auto}
+.toc-sidebar{display:none}
+.toc-mobile{margin:6px 0 26px}
+.toc-mobile summary{cursor:pointer;font-weight:750;list-style:none;display:flex;align-items:center;gap:10px}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary svg{flex:none;color:var(--accent)}
+.prose h2[id]{scroll-margin-top:96px}
+@media(min-width:1024px){
+.post-layout{display:grid;grid-template-columns:minmax(0,780px) 280px;gap:48px;justify-content:center;align-items:start}
+.post-layout .prose{margin:0}
+.toc-mobile{display:none}
+.toc-sidebar{display:block;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow-y:auto;padding:30px 0;scrollbar-width:thin}
+.toc-sidebar .toc{margin:0}
+.toc-sidebar .toc ol{margin-left:18px}
+.toc-sidebar .toc li{margin:2px 0}
+.toc-sidebar .toc a{display:block;padding:6px 10px;border-radius:9px;color:var(--muted);font-weight:600;font-size:.94rem;line-height:1.45}
+.toc-sidebar .toc a:hover{color:var(--accent);text-decoration:none;background:var(--surface-2)}
+.toc-sidebar .toc a.active{color:var(--accent);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -38,7 +66,8 @@
     <p class="sub">Effective date: 2 January 2027 &middot; Last updated: 2 January 2027</p>
   </div>
 
-  <article class="wrap prose">
+  <div class="post-layout">
+  <article class="prose" data-auto-toc="article" data-toc-title="On this page">
     <p>ChakriDhara: SSC NET SET (package name <strong>com.extraiq.quiz</strong>, "the app") is a competitive-exam preparation app by MdjMiah. Please read these Terms of Use and the Disclaimer below before using the app.</p>
     <p>On this page: <a href="#terms">Terms of Use</a> &middot; <a href="#disclaimer">Disclaimer</a></p>
 
@@ -97,11 +126,13 @@
     <h3>External links</h3>
     <p>The app may link to external websites, including official syllabus and notice pages. We do not control those websites and are not responsible for their content, availability, or practices. Visiting them is subject to their own terms and privacy policies.</p>
 
-    <h2>Contact</h2>
+    <h2 id="contact">Contact</h2>
     <p>Email: <strong><a href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a></strong><br>
     App page: <a href="./">ChakriDhara on MdjMiah</a><br>
     Related: <a href="privacy.html">Privacy Policy</a></p>
   </article>
+    <aside class="toc-sidebar" data-auto-toc="sidebar"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#terms">Terms of Use</a></li><li><a href="#disclaimer">Disclaimer</a></li><li><a href="#contact">Contact</a></li></ol></nav></aside>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -135,5 +166,6 @@
     </div>
   </div>
 </footer>
+<script src="../../assets/toc.js?v=1" defer></script>
 </body>
 </html>
